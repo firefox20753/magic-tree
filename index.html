@@ -17,13 +17,15 @@
     .ornament-sway { transform-origin: top center; animation: sway 3.2s ease-in-out infinite; }
     @keyframes foxIdle { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.03) translateY(-4px); } }
     .fox-idle { animation: foxIdle 3s ease-in-out infinite; }
-    @keyframes foxJump {
-      0% { transform: translate(0, 0) scale(1); }
-      45% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(-8deg); }
-      75% { transform: translate(var(--tx), var(--ty)) scale(1.05) rotate(6deg); }
-      100% { transform: translate(0, 0) scale(1); }
+        @keyframes foxJump {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      35% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(-12deg); }
+      65% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(8deg); }
+      100% { transform: translate(0, 0) scale(1) rotate(0deg); }
     }
-    .fox-jumping { animation: foxJump 1.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .fox-jumping { animation: foxJump 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    
+    
     @keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.85)); } 50% { filter: drop-shadow(0 0 20px rgba(250, 204, 21, 1)); } }
     .fulfilled-glow { animation: pulseGlow 2s infinite; }
   </style>
@@ -326,7 +328,7 @@
 
         const tx = `${(clickCoords.x - 78) * 3.2}px`;
         const ty = `${(clickCoords.y - 84) * 4.5}px`;
-        setFoxAnim({ tx, ty });
+        
 
         const { data: savedWish, error } = await supabase.from('wishes').insert([{
           user_id: targetUser.id,
@@ -346,13 +348,19 @@
           return;
         }
 
+        setClickCoords(null);
+        setWishText('');
+        setFoxAnim({ tx, ty, ornament: selectedOrnament });
+
         setTimeout(() => {
           if (savedWish) setWishes(prev => [...prev, savedWish]);
-          setFoxAnim(null);
-          setClickCoords(null);
-          setWishText('');
-          window.confetti && window.confetti({ particleCount: 70, spread: 70 });
+          window.confetti && window.confetti({ particleCount: 80, spread: 75, origin: { x: clickCoords.x / 100, y: clickCoords.y / 100 } });
         }, 1400);
+
+        setTimeout(() => {
+          setFoxAnim(null);
+        }, 2600);
+
       };
 
       const handleFulfillWish = async (wishId) => {
@@ -503,17 +511,21 @@
                   })}
 
                   {/* 3D-ЛИСЕНОК В СТИЛЕ PIXAR */}
-                  <div
+                                    <div
                     style={foxAnim ? { '--tx': foxAnim.tx, '--ty': foxAnim.ty } : {}}
-                    className={`absolute bottom-3 right-3 sm:right-6 z-30 flex flex-col items-center pointer-events-none ${foxAnim ? 'fox-jumping' : 'fox-idle'}`}
+                    className={`absolute bottom-2 right-2 sm:right-5 z-30 flex flex-col items-center pointer-events-none ${foxAnim ? 'fox-jumping' : 'fox-idle'}`}
                   >
-                    <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shadow-2xl border border-amber-300/30">
-                      <img src="./fox.png.jpg" alt="Magic Fox" className="w-full h-full object-cover" />
-                      {foxAnim && (
-                        <img src={getSvgUri(selectedOrnament.svg)} alt="" className="absolute top-2 left-2 w-8 h-8 drop-shadow-lg" />
+                    <div
+                      style={{ WebkitMaskImage: 'radial-gradient(circle, black 55%, transparent 95%)', maskImage: 'radial-gradient(circle, black 55%, transparent 95%)' }}
+                      className="relative w-32 h-32 sm:w-40 sm:h-40"
+                    >
+                      <img src="./fox.png.jpg" alt="Magic Fox" className="w-full h-full object-contain drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)]" />
+                      {foxAnim && foxAnim.ornament && (
+                        <img src={getSvgUri(foxAnim.ornament.svg)} alt="" className="absolute top-3 left-3 w-10 h-10 drop-shadow-[0_0_12px_#fde047] animate-bounce" />
                       )}
                     </div>
                   </div>
+
                 </div>
               </div>
             )}
