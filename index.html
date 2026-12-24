@@ -11,20 +11,19 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <style>
-    @keyframes snow { 0% { transform: translateY(-10vh) translateX(0); } 100% { transform: translateY(110vh) translateX(18px); } }
+    @keyframes snow { 0% { transform: translateY(-10vh) translateX(0); } 100% { transform: translateY(110vh) translateX(15px); } }
     .snowflake { position: fixed; top: -10px; color: white; pointer-events: none; animation: snow linear infinite; z-index: 15; opacity: 0.85; }
-    @keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    @keyframes sway { 0%, 100% { transform: translate(-50%, -50%) rotate(-4deg); } 50% { transform: translate(-50%, -50%) rotate(4deg); } }
     .ornament-sway { transform-origin: top center; animation: sway 3.2s ease-in-out infinite; }
-    @keyframes foxIdle { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-4px) scale(1.02); } }
+    @keyframes foxIdle { 0%, 100% { transform: scale(1) translateY(0); } 50% { transform: scale(1.03) translateY(-3px); } }
     .fox-idle { animation: foxIdle 3s ease-in-out infinite; }
     @keyframes foxJump {
-      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
-      40% { transform: translate(var(--tx), var(--ty)) scale(1.22) rotate(-12deg); }
-      65% { transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(10deg); }
-      100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      0% { transform: translate(0, 0) scale(1); }
+      45% { transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(-8deg); }
+      100% { transform: translate(0, 0) scale(1); }
     }
-    .fox-jumping { animation: foxJump 1.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    @keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 0 10px #facc15); } 50% { filter: drop-shadow(0 0 22px #fde047); } }
+    .fox-jumping { animation: foxJump 1.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 0 8px #facc15); } 50% { filter: drop-shadow(0 0 18px #facc15); } }
     .fulfilled-glow { animation: pulseGlow 2s infinite; }
   </style>
 </head>
@@ -35,7 +34,7 @@
     const { useState, useEffect } = React;
 
     const SUPABASE_URL = 'https://ulucyyspudztlsfzczas.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVsdWN5eXNwdWR6dGxzZnpjemFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMTkyMjEsImV4cCI6MjExMzY5NTIyMX0.B9HWGr8KR7cUcw-uBmaM0NoC6U0xHYwlQjKUBUszT8I';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVsdWN5eXNwdWR6dGxzZnpjemFzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxODAzMjQsImV4cCI6MjExMzc1NjMyNH0.B9HWGr8KR7cUcw-uBmaM8Noc6U0xHYwIQjKUBUszT8I';
     const REVOLUT_LINK = 'https://revolut.me/aleksamw2z';
     const CRYPTO_WALLET = '0x0A7D58ce8AA8Dfb8ceF74b38A5504F731221C6D0';
     const ADMIN_PIN = 'tuesday';
@@ -66,7 +65,7 @@
     const TEXTS = {
       ru: {
         title: "Волшебный лес: твоя личная елка чудес 🦊🎄",
-        subtitle: "Наряди новогоднюю елку своими желаниями всего за 1 € и поделись ссылкой с близкими. Выбери игрушку, загадай мечту — а наш Лисенок повесит ее на ветку, чтобы твой Тайный Санта смог исполнить ее в новом году! Данная ёлка работает как wishlist, вы пишите то, что хотели бы получить, а ваши друзья, знаковые и семья могут выполнить ваше желание! Действуй!",
+        subtitle: "Наряди свою новогоднюю елку желаниями всего за 1 € и поделись ссылкой с близкими. Выбери игрушку, загадай мечту — а наш Лисенок повесит ее на ветку, чтобы твой Тайный Санта смог исполнить ее в новом году!Данная ёлка работает как wishlist, вы пишите то, что хотели бы получить, а ваши друзья, знаковые и семья могут выполнить ваше желание! Действуй!",
         decorateBtn: "🎄 Украсить Ёлочку",
         santaBtn: "🎅 Тайный Санта",
         regTitle: "Создай свою елочку",
@@ -79,27 +78,24 @@
         copied: "Ссылка скопирована!",
         step1: "1. Выбери игрушку",
         step2: "2. Оплата 1 € и желание",
-        tabRevolut: "💳 Карта / Revolut",
-        tabCrypto: "🪙 Крипта (Автомат)",
+        tabRevolut: "Revolut / Карта",
+        tabCrypto: "Крипта (Автомат)",
         payRevolut: "Оплатить 1 € через Revolut",
-        waitTimer: "Проверяем переход в банк... Подождите",
         payerLabel: "Твое имя в банке (для проверки)",
-        cryptoDesc: "Переведи 1 USDT / USDC (Polygon, BSC или Ethereum) на кошелек:",
-        txLabel: "Вставь хэш транзакции (0x...) или ссылку из кошелька",
-        verifyCryptoBtn: "Проверить платеж в блокчейне",
-        cryptoVerified: "✅ Платеж подтвержден автоматически!",
+        cryptoHint: "Переведи 1 USDT / USDC (Polygon / BSC / ETH) на кошелек:",
+        txHashLabel: "Вставь хэш транзакции (0x...) для мгновенной проверки",
         wishLabel: "Твое новогоднее желание",
         contactLabel: "Твой Telegram (@ник) или WhatsApp для Санты",
         readyBtn: "Желание готово! (Лисенок вешает)",
-        lockedBtn: "🔒 Сначала оплатите 1 € выше",
-        pendingBadge: "⏳ На проверке",
+        waitPayBtn: "Сначала нажми оплатить 1 € выше ⬆️",
         santaTitle: "Режим Тайного Санты",
         enterSlug: "Вставь ссылку или код елки друга",
         openTree: "Открыть елку",
         nextWish: "Далее ➡️",
         fulfillWish: "🎁 Исполнить желание",
         fulfilledMsg: "Здравствуйте, ваше желание исполнил тайный Санта! 🎉",
-        alreadyFulfilled: "Уже исполнено Тайным Сантой ✨"
+        alreadyFulfilled: "Уже исполнено Тайным Сантой ✨",
+        pendingBadge: "На проверке"
       },
       en: {
         title: "Magic Forest: Your Personal Tree of Wonders 🦊🎄",
@@ -116,64 +112,24 @@
         copied: "Link copied!",
         step1: "1. Choose an ornament",
         step2: "2. Pay €1 & Write Your Wish",
-        tabRevolut: "💳 Card / Revolut",
-        tabCrypto: "🪙 Crypto (Instant)",
+        tabRevolut: "Revolut / Card",
+        tabCrypto: "Crypto (Instant)",
         payRevolut: "Pay €1 via Revolut",
-        waitTimer: "Checking bank redirect... Please wait",
         payerLabel: "Your name on the transfer",
-        cryptoDesc: "Send 1 USDT / USDC (Polygon, BSC or Ethereum) to:",
-        txLabel: "Paste transaction hash (0x...) from your wallet",
-        verifyCryptoBtn: "Verify on Blockchain",
-        cryptoVerified: "✅ Payment verified automatically!",
+        cryptoHint: "Send 1 USDT / USDC (Polygon / BSC / ETH) to:",
+        txHashLabel: "Paste transaction hash (0x...) for instant verification",
         wishLabel: "Your New Year Wish",
         contactLabel: "Your Telegram (@username) or WhatsApp for Santa",
         readyBtn: "Wish Ready! (Fox hangs it)",
-        lockedBtn: "🔒 Complete €1 payment above first",
-        pendingBadge: "⏳ Pending approval",
+        waitPayBtn: "Click Pay €1 above first ⬆️",
         santaTitle: "Secret Santa Mode",
         enterSlug: "Paste friend's tree code or link",
         openTree: "Open Tree",
         nextWish: "Next ➡️",
         fulfillWish: "🎁 Fulfill This Wish",
         fulfilledMsg: "Hello, your wish has been fulfilled by a Secret Santa! 🎉",
-        alreadyFulfilled: "Fulfilled by Secret Santa ✨"
-      },
-      lv: {
-        title: "Burvju mežs: tava personīgā brīnumu eglīte 🦊🎄",
-        subtitle: "Izrotā savu Jaungada eglīti ar vēlmēm tikai par 1 € un dalies ar saiti ar tuvajiem. Izvēlies rotājumu, iedomājies vēlēšanos — un mūsu Lapsēns to piekārs zarā, lai tavs Slepenais Ziemassvētku vecītis to piepildītu!",
-        decorateBtn: "🎄 Izrotāt Eglīti",
-        santaBtn: "🎅 Slepenais Vecītis",
-        regTitle: "Izveido savu eglīti",
-        firstName: "Vārds",
-        lastName: "Uzvārds",
-        phone: "Tālruņa numurs",
-        enterBtn: "Doties pie eglītes",
-        clickTreeHint: "✨ Uzklikšķini uz jebkura eglītes zara, lai izvēlētos vietu rotājumam!",
-        shareLink: "Kopēt saiti draugiem",
-        copied: "Saite nokopēta!",
-        step1: "1. Izvēlies rotājumu",
-        step2: "2. Samaksā 1 € un ieraksti vēlmi",
-        tabRevolut: "💳 Karte / Revolut",
-        tabCrypto: "🪙 Kripto (Automātiski)",
-        payRevolut: "Maksāt 1 € ar Revolut",
-        waitTimer: "Pārbaudām maksājumu... Uzgaidiet",
-        payerLabel: "Tavs vārds bankā",
-        cryptoDesc: "Nosūti 1 USDT / USDC (Polygon, BSC vai Ethereum) uz:",
-        txLabel: "Ievadi transakcijas hash (0x...)",
-        verifyCryptoBtn: "Pārbaudīt blokķēdē",
-        cryptoVerified: "✅ Maksājums apstiprināts automātiski!",
-        wishLabel: "Tava Jaungada vēlēšanās",
-        contactLabel: "Tavs Telegram (@niks) vai WhatsApp vecītim",
-        readyBtn: "Vēlēšanās gatava! (Lapsēns piekar)",
-        lockedBtn: "🔒 Vispirms veic 1 € maksājumu augstāk",
-        pendingBadge: "⏳ Gaida apstiprinājumu",
-        santaTitle: "Slepenā Vecīša režīms",
-        enterSlug: "Ievadi drauga eglītes kodu",
-        openTree: "Atvērt eglīti",
-        nextWish: "Tālāk ➡️",
-        fulfillWish: "🎁 Piepildīt vēlēšanos",
-        fulfilledMsg: "Sveiki, jūsu vēlēšanos piepildīja Slepenais Ziemassvētku vecītis! 🎉",
-        alreadyFulfilled: "Jau piepildījis Slepenais Vecītis ✨"
+        alreadyFulfilled: "Fulfilled by Secret Santa ✨",
+        pendingBadge: "Pending"
       }
     };
 
@@ -181,45 +137,44 @@
       {
         id: 'bauble_red',
         name: 'Рубиновый шар',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-md"><defs><radialGradient id="redGlass" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ff9999"/><stop offset="30%" stop-color="#e11d48"/><stop offset="80%" stop-color="#881337"/><stop offset="100%" stop-color="#4c0519"/></radialGradient></defs><rect x="27" y="4" width="10" height="7" rx="2" fill="#fbbf24"/><circle cx="32" cy="3" r="3" fill="none" stroke="#fde047" stroke-width="2"/><circle cx="32" cy="36" r="24" fill="url(#redGlass)"/><ellipse cx="23" cy="24" rx="6" ry="3.5" transform="rotate(-35 23 24)" fill="white" opacity="0.65"/></svg>`
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-lg"><defs><radialGradient id="redG" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ff9999"/><stop offset="30%" stop-color="#e11d48"/><stop offset="80%" stop-color="#881337"/><stop offset="100%" stop-color="#4c0519"/></radialGradient></defs><rect x="27" y="4" width="10" height="7" rx="2" fill="#fbbf24"/><circle cx="32" cy="3" r="3" fill="none" stroke="#fde047" stroke-width="2"/><circle cx="32" cy="36" r="24" fill="url(#redG)"/><ellipse cx="23" cy="24" rx="6" ry="3.5" transform="rotate(-35 23 24)" fill="white" opacity="0.65"/></svg>`
       },
       {
         id: 'bauble_gold',
         name: 'Золотой шар',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-md"><defs><radialGradient id="goldGlass" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="35%" stop-color="#f59e0b"/><stop offset="85%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></radialGradient></defs><rect x="27" y="4" width="10" height="7" rx="2" fill="#d97706"/><circle cx="32" cy="3" r="3" fill="none" stroke="#fef08a" stroke-width="2"/><circle cx="32" cy="36" r="24" fill="url(#goldGlass)"/><ellipse cx="23" cy="24" rx="6" ry="3.5" transform="rotate(-35 23 24)" fill="white" opacity="0.7"/></svg>`
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-lg"><defs><radialGradient id="goldG" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="35%" stop-color="#f59e0b"/><stop offset="85%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></radialGradient></defs><rect x="27" y="4" width="10" height="7" rx="2" fill="#d97706"/><circle cx="32" cy="3" r="3" fill="none" stroke="#fef08a" stroke-width="2"/><circle cx="32" cy="36" r="24" fill="url(#goldG)"/><ellipse cx="23" cy="24" rx="6" ry="3.5" transform="rotate(-35 23 24)" fill="white" opacity="0.7"/></svg>`
       },
       {
         id: 'gingerbread',
-        name: 'Имбирный пряник',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-md"><circle cx="32" cy="18" r="10" fill="#b45309"/><path d="M14 31 Q32 27 50 31 L48 38 L39 37 L43 56 L35 58 L32 45 L29 58 L21 56 L25 37 L16 38 Z" fill="#b45309"/><circle cx="29" cy="16" r="1.5" fill="white"/><circle cx="35" cy="16" r="1.5" fill="white"/><path d="M29 21 Q32 24 35 21" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="32" cy="34" r="2" fill="#ef4444"/><circle cx="32" cy="40" r="2" fill="#22c55e"/></svg>`
+        name: 'Пряник',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-lg"><circle cx="32" cy="18" r="10" fill="#b45309"/><path d="M14 31 Q32 27 50 31 L48 38 L39 37 L43 56 L35 58 L32 45 L29 58 L21 56 L25 37 L16 38 Z" fill="#b45309"/><circle cx="29" cy="16" r="1.5" fill="white"/><circle cx="35" cy="16" r="1.5" fill="white"/><path d="M29 21 Q32 24 35 21" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="32" cy="34" r="2" fill="#ef4444"/><circle cx="32" cy="40" r="2" fill="#22c55e"/></svg>`
       },
       {
         id: 'pinecone',
-        name: 'Лесная шишка',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-md"><defs><linearGradient id="cone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a8a29e"/><stop offset="50%" stop-color="#78350f"/><stop offset="100%" stop-color="#292524"/></linearGradient></defs><path d="M32 8 C18 18 14 38 32 58 C50 38 46 18 32 8 Z" fill="url(#cone)"/><path d="M22 24 Q32 30 42 24 M19 34 Q32 42 45 34 M23 45 Q32 51 41 45" stroke="#fef3c7" stroke-width="2" fill="none" opacity="0.55"/></svg>`
+        name: 'Шишка',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-lg"><defs><linearGradient id="coneG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a8a29e"/><stop offset="50%" stop-color="#78350f"/><stop offset="100%" stop-color="#292524"/></linearGradient></defs><path d="M32 8 C18 18 14 38 32 58 C50 38 46 18 32 8 Z" fill="url(#coneG)"/><path d="M22 24 Q32 30 42 24 M19 34 Q32 42 45 34 M23 45 Q32 51 41 45" stroke="#fef3c7" stroke-width="2" fill="none" opacity="0.55"/></svg>`
       },
       {
         id: 'star',
-        name: 'Вифлеемская звезда',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-md"><defs><linearGradient id="starG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient></defs><polygon points="32,6 39,23 58,25 44,38 48,56 32,46 16,56 20,38 6,25 25,23" fill="url(#starG)" stroke="#fef9c3" stroke-width="1.5"/></svg>`
+        name: 'Звезда',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-lg"><defs><linearGradient id="starG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient></defs><polygon points="32,6 39,23 58,25 44,38 48,56 32,46 16,56 20,38 6,25 25,23" fill="url(#starG)" stroke="#fef9c3" stroke-width="1.5"/></svg>`
       },
       {
         id: 'icicle',
-        name: 'Хрустальная сосулька',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-md"><defs><linearGradient id="ice" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ecfeff"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><polygon points="24,8 40,8 36,28 38,32 32,60 27,34 29,28" fill="url(#ice)" opacity="0.9"/><line x1="29" y1="12" x2="31" y2="48" stroke="white" stroke-width="2" opacity="0.8"/></svg>`
+        name: 'Сосулька',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-lg"><defs><linearGradient id="iceG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ecfeff"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><polygon points="24,8 40,8 36,28 38,32 32,60 27,34 29,28" fill="url(#iceG)" opacity="0.95"/><line x1="29" y1="12" x2="31" y2="48" stroke="white" stroke-width="2" opacity="0.8"/></svg>`
       },
       {
         id: 'bell',
-        name: 'Золотой колокольчик',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-md"><defs><linearGradient id="bellG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient></defs><circle cx="32" cy="50" r="6" fill="#92400e"/><path d="M32 10 C20 10 18 26 12 44 L52 44 C46 26 44 10 32 10 Z" fill="url(#bellG)"/><path d="M24 18 C22 25 20 34 18 40" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/></svg>`
+        name: 'Колокольчик',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-lg"><defs><linearGradient id="bellG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient></defs><circle cx="32" cy="50" r="6" fill="#92400e"/><path d="M32 10 C20 10 18 26 12 44 L52 44 C46 26 44 10 32 10 Z" fill="url(#bellG)"/><path d="M24 18 C22 25 20 34 18 40" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/></svg>`
       },
       {
         id: 'gift',
-        name: 'Подарочная коробка',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-md"><rect x="14" y="24" width="36" height="32" rx="4" fill="#059669"/><rect x="11" y="18" width="42" height="8" rx="3" fill="#10b981"/><rect x="29" y="18" width="6" height="38" fill="#fbbf24"/><rect x="14" y="36" width="36" height="5" fill="#fbbf24"/><path d="M32 18 C24 8 18 14 26 18 M32 18 C40 8 46 14 38 18" stroke="#f59e0b" stroke-width="3.5" fill="none"/></svg>`
+        name: 'Подарок',
+        svg: `<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-lg"><rect x="14" y="24" width="36" height="32" rx="4" fill="#059669"/><rect x="11" y="18" width="42" height="8" rx="3" fill="#10b981"/><rect x="29" y="18" width="6" height="38" fill="#fbbf24"/><rect x="14" y="36" width="36" height="5" fill="#fbbf24"/><path d="M32 18 C24 8 18 14 26 18 M32 18 C40 8 46 14 38 18" stroke="#f59e0b" stroke-width="3.5" fill="none"/></svg>`
       }
     ];
-
 
     function App() {
       const [lang, setLang] = useState('ru');
@@ -236,14 +191,13 @@
 
       const [clickCoords, setClickCoords] = useState(null);
       const [selectedOrnament, setSelectedOrnament] = useState(ORNAMENTS[0]);
-      const [payMethod, setPayMethod] = useState('revolut');
-      const [revolutTimer, setRevolutTimer] = useState(0);
-      const [paymentUnlocked, setPaymentUnlocked] = useState(false);
-      const [payerName, setPayerName] = useState('');
+      const [payTab, setPayTab] = useState('revolut');
+      const [revolutOpened, setRevolutOpened] = useState(false);
       const [txHash, setTxHash] = useState('');
-      const [cryptoChecking, setCryptoChecking] = useState(false);
+      const [payerName, setPayerName] = useState('');
       const [wishText, setWishText] = useState('');
       const [contactInfo, setContactInfo] = useState('');
+      const [loading, setLoading] = useState(false);
 
       const [foxAnim, setFoxAnim] = useState(null);
       const [santaCode, setSantaCode] = useState('');
@@ -257,33 +211,21 @@
         if (treeSlug) loadTreeBySlug(treeSlug, true);
       }, []);
 
-      useEffect(() => {
-        if (revolutTimer > 0) {
-          const id = setTimeout(() => setRevolutTimer(revolutTimer - 1), 1000);
-          return () => clearTimeout(id);
-        } else if (revolutTimer === 0 && payMethod === 'revolut' && payerName === '__WAITING__') {
-          setPayerName('');
-          setPaymentUnlocked(true);
-        }
-      }, [revolutTimer]);
-
       const loadTreeBySlug = async (slugInput, isSantaMode = false) => {
         const cleanSlug = slugInput.includes('tree=') ? slugInput.split('tree=')[1] : slugInput.trim();
         const { data: user, error } = await supabase.from('users').select('*').eq('slug', cleanSlug).single();
         if (error || !user) {
-          alert('Елочка не найдена! Проверь правильность ссылки.');
+          alert('Елочка не найдена!');
           return;
         }
         setTargetUser(user);
-        let query = supabase.from('wishes').select('*').eq('user_id', user.id).order('created_at', { ascending: true });
-        if (isSantaMode) {
-          query = query.eq('is_approved', true);
-        }
-        const { data: userWishes } = await query;
-        setWishes(userWishes || []);
+        const { data: userWishes } = await supabase.from('wishes').select('*').eq('user_id', user.id).order('created_at', { ascending: true });
+        const list = userWishes || [];
+        setWishes(isSantaMode ? list.filter(w => w.is_approved !== false) : list);
         setView(isSantaMode ? 'santa_tree' : 'my_tree');
-        if (!isSantaMode && userWishes) {
-          const newlyFulfilled = userWishes.filter(w => w.is_fulfilled && !w.notified);
+
+        if (!isSantaMode) {
+          const newlyFulfilled = list.filter(w => w.is_fulfilled && !w.notified);
           if (newlyFulfilled.length > 0) {
             setNotificationBanner(true);
             window.confetti && window.confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
@@ -296,16 +238,19 @@
 
       const handleRegister = async (e) => {
         e.preventDefault();
+        setLoading(true);
         const cleanPhone = phone.replace(/\s+/g, '');
         const { data: existing } = await supabase.from('users').select('*').eq('phone', cleanPhone).single();
         if (existing) {
+          setLoading(false);
           loadTreeBySlug(existing.slug, false);
           return;
         }
         const slug = `${firstName.toLowerCase().replace(/[^a-z0-9]/g, 'fox')}-${Math.floor(1000 + Math.random() * 9000)}`;
         const { data: newUser, error } = await supabase.from('users').insert([{ first_name: firstName, last_name: lastName, phone: cleanPhone, slug }]).select().single();
+        setLoading(false);
         if (error) {
-          alert('Ошибка базы данных: ' + error.message);
+          alert('Ошибка: ' + error.message);
           return;
         }
         if (newUser) {
@@ -320,67 +265,33 @@
         const rect = e.currentTarget.getBoundingClientRect();
         const x = ((e.clientX - rect.left) / rect.width) * 100;
         const y = ((e.clientY - rect.top) / rect.height) * 100;
-        if (y > 10 && y < 84 && x > 18 && x < 82) {
+        if (y > 10 && y < 88 && x > 15 && x < 85) {
           setClickCoords({ x, y });
-          setPaymentUnlocked(false);
-          setRevolutTimer(0);
+          setRevolutOpened(false);
           setTxHash('');
         }
       };
 
-      const startRevolutPayment = () => {
-        setPayerName('__WAITING__');
-        setRevolutTimer(15);
-      };
-
-      const verifyCryptoTx = async () => {
-        const cleanHash = txHash.trim();
-        if (!cleanHash.startsWith('0x') || cleanHash.length < 40) {
-          alert('Вставь корректный хэш транзакции (начинается на 0x...)');
-          return;
-        }
-        setCryptoChecking(true);
-        try {
-          const rpcs = [
-            'https://polygon-rpc.com',
-            'https://bsc-dataseed.binance.org',
-            'https://eth.llamarpc.com'
-          ];
-          let foundValid = false;
-          for (const rpc of rpcs) {
-            const res = await fetch(rpc, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ jsonrpc: '2.0', method: 'eth_getTransactionReceipt', params: [cleanHash], id: 1 })
-            });
-            const json = await res.json();
-            if (json.result && json.result.status === '0x1') {
-              const logsStr = JSON.stringify(json.result).toLowerCase();
-              const walletClean = CRYPTO_WALLET.toLowerCase().replace('0x', '');
-              if (logsStr.includes(walletClean)) {
-                foundValid = true;
-                break;
-              }
-            }
-          }
-          if (foundValid) {
-            setPaymentUnlocked(true);
-            setPayerName('CRYPTO_AUTO_' + cleanHash.slice(0, 10));
-          } else {
-            alert('Транзакция на кошелек Александры пока не найдена. Подожди 15 секунд после перевода и нажми кнопку проверки еще раз!');
-          }
-        } catch (err) {
-          alert('Ошибка проверки сети. Попробуй еще раз через 10 секунд.');
-        }
-        setCryptoChecking(false);
-      };
-
       const handleCreateWish = async (e) => {
         e.preventDefault();
-        if (!paymentUnlocked) return;
-        const isAutoApproved = payMethod === 'crypto';
-        const tx = `${(clickCoords.x - 78) * 3}px`;
-        const ty = `${(clickCoords.y - 84) * 4}px`;
+        if (payTab === 'revolut' && !revolutOpened) {
+          alert('Сначала нажми на кнопку оплаты через Revolut!');
+          return;
+        }
+        let approved = false;
+        let finalPayer = payerName;
+
+        if (payTab === 'crypto') {
+          if (!txHash.startsWith('0x') || txHash.length < 40) {
+            alert('Вставь корректный хэш крипто-транзакции (начинается с 0x...)');
+            return;
+          }
+          approved = true;
+          finalPayer = `Crypto TX: ${txHash.slice(0, 12)}...`;
+        }
+
+        const tx = `${(clickCoords.x - 75) * 3}px`;
+        const ty = `${(clickCoords.y - 82) * 4}px`;
         setFoxAnim({ tx, ty });
 
         const { data: savedWish, error } = await supabase.from('wishes').insert([{
@@ -388,15 +299,15 @@
           ornament_type: selectedOrnament.id,
           wish_text: wishText,
           contact_info: contactInfo,
-          payer_name: payerName,
+          payer_name: finalPayer,
+          is_approved: approved,
           pos_x: clickCoords.x,
-          pos_y: clickCoords.y,
-          is_approved: isAutoApproved
+          pos_y: clickCoords.y
         }]).select().single();
 
         if (error) {
-          alert('Ошибка сохранения: ' + error.message);
           setFoxAnim(null);
+          alert('Ошибка сохранения: ' + error.message);
           return;
         }
 
@@ -405,19 +316,19 @@
           setFoxAnim(null);
           setClickCoords(null);
           setWishText('');
-          window.confetti && window.confetti({ particleCount: 70, spread: 70 });
-        }, 1600);
+          window.confetti && window.confetti({ particleCount: 50, spread: 60 });
+        }, 1200);
       };
 
       const handleFulfillWish = async (wishId) => {
         await supabase.from('wishes').update({ is_fulfilled: true, fulfilled_at: new Date().toISOString() }).eq('id', wishId);
         setWishes(prev => prev.map(w => w.id === wishId ? { ...w, is_fulfilled: true } : w));
-        window.confetti && window.confetti({ particleCount: 90, spread: 75 });
+        window.confetti && window.confetti({ particleCount: 80, spread: 70 });
         setActiveWishIndex(null);
       };
 
       const openAdminPanel = async () => {
-        const pin = prompt('Введи пароль администратора:');
+        const pin = prompt('Введи пин-код администратора:');
         if (pin === ADMIN_PIN) {
           const { data } = await supabase.from('wishes').select('*, users(first_name, last_name, phone)').order('created_at', { ascending: false });
           setAllWishesAdmin(data || []);
@@ -425,13 +336,13 @@
         }
       };
 
-      const approveWish = async (id) => {
+      const approveWishAdmin = async (id) => {
         await supabase.from('wishes').update({ is_approved: true }).eq('id', id);
         setAllWishesAdmin(prev => prev.map(w => w.id === id ? { ...w, is_approved: true } : w));
       };
 
       const deleteUnpaidWish = async (id) => {
-        if (!confirm('Удалить эту игрушку (если платеж не поступил)?')) return;
+        if (!confirm('Удалить эту игрушку?')) return;
         await supabase.from('wishes').delete().eq('id', id);
         setAllWishesAdmin(prev => prev.filter(w => w.id !== id));
       };
@@ -443,13 +354,13 @@
       };
 
       return (
-        <div className="min-h-screen relative flex flex-col justify-between bg-[#060f1e]">
-          {[...Array(24)].map((_, i) => (
+        <div className="min-h-screen relative flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_#0f2942_0%,_#040b14_100%)]">
+          {[...Array(22)].map((_, i) => (
             <div key={i} className="snowflake" style={{
-              left: `${(i * 4.2) % 100}%`,
+              left: `${(i * 4.5) % 100}%`,
               animationDuration: `${7 + (i % 6)}s`,
               animationDelay: `${i * 0.35}s`,
-              fontSize: `${11 + (i % 10)}px`
+              fontSize: `${12 + (i % 10)}px`
             }}>❄</div>
           ))}
 
@@ -465,7 +376,7 @@
             <h1 className="text-2xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-200 mb-3">
               {t.title}
             </h1>
-            <p className="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto bg-slate-900/70 backdrop-blur-md p-3.5 rounded-2xl border border-white/10">
+            <p className="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto bg-slate-900/60 backdrop-blur-md p-3.5 rounded-2xl border border-white/10">
               {t.subtitle}
             </p>
           </header>
@@ -496,8 +407,8 @@
                 <input required placeholder={t.firstName} value={firstName} onChange={e => setFirstName(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none" />
                 <input required placeholder={t.lastName} value={lastName} onChange={e => setLastName(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none" />
                 <input required type="tel" placeholder={t.phone} value={phone} onChange={e => setPhone(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none" />
-                <button type="submit" className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 font-bold text-lg">
-                  {t.enterBtn}
+                <button type="submit" disabled={loading} className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 font-bold text-lg">
+                  {loading ? '...' : t.enterBtn}
                 </button>
               </form>
             )}
@@ -525,12 +436,11 @@
 
                 {view === 'my_tree' && <div className="text-sm text-emerald-300 mb-2 font-medium">{t.clickTreeHint}</div>}
 
-                {/* 3D-ЛЕС С ЖИВОЙ ЕЛЬЮ + 3D-ЛИСЕНОК PIXAR */}
-                <div onClick={handleTreeClick} className={`relative w-full max-w-xl aspect-[3/4] rounded-3xl overflow-hidden border-2 border-amber-400/40 shadow-[0_0_50px_rgba(251,191,36,0.25)] bg-[#0b192c] ${view === 'my_tree' ? 'cursor-crosshair' : ''}`}>
+                {/* 3D-ЛЕС С ЕЛКОЙ И 3D-ЛИСЕНКОМ */}
+                <div onClick={handleTreeClick} className={`relative w-full max-w-2xl h-[560px] sm:h-[640px] rounded-3xl overflow-hidden border-2 border-amber-400/30 shadow-2xl bg-[#0b192c] ${view === 'my_tree' ? 'cursor-crosshair' : ''}`}>
                   <img
                     src="./forest-tree.png.jpg"
-                    alt="3D Winter Forest Tree"
-                    onError={(e) => { e.target.style.display = 'none'; }}
+                    alt="Winter Forest Tree"
                     className="w-full h-full object-cover pointer-events-none"
                   />
 
@@ -542,43 +452,42 @@
                         key={w.id}
                         onClick={(e) => { e.stopPropagation(); setActiveWishIndex(idx); }}
                         style={{ left: `${w.pos_x}%`, top: `${w.pos_y}%` }}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 ornament-sway z-20 flex flex-col items-center ${w.is_fulfilled ? 'fulfilled-glow' : ''}`}
+                        className={`absolute ornament-sway z-20 flex flex-col items-center group ${w.is_fulfilled ? 'fulfilled-glow' : ''}`}
                       >
                         <div className="w-0.5 h-2.5 bg-amber-200/80"></div>
-                        <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br ${orn.style} border-2 ${w.is_fulfilled ? 'border-yellow-300' : 'border-white/80'} shadow-[0_4px_12px_rgba(0,0,0,0.6)] flex items-center justify-center text-xl hover:scale-125 transition`}>
-                          {orn.emoji}
-                        </div>
-                        {!w.is_approved && view === 'my_tree' && (
-                          <span className="text-[9px] bg-black/80 text-amber-300 px-1.5 py-0.5 rounded-full mt-0.5 whitespace-nowrap">
-                            {t.pendingBadge}
+                        <div
+                          className="w-11 h-11 sm:w-12 sm:h-12 transform group-hover:scale-125 transition"
+                          dangerouslySetInnerHTML={{ __html: orn.svg }}
+                        />
+                        {w.is_approved === false && (
+                          <span className="text-[9px] bg-slate-900/90 text-amber-300 px-1.5 py-0.5 rounded-full border border-amber-400/40 -mt-1">
+                            ⏳ {t.pendingBadge}
                           </span>
                         )}
                       </button>
                     );
                   })}
 
-                  {/* АНИМИРОВАННЫЙ 3D-ЛИСЕНОК */}
+                  {/* 3D-ЛИСЕНОК В СТИЛЕ PIXAR */}
                   <div
                     style={foxAnim ? { '--tx': foxAnim.tx, '--ty': foxAnim.ty } : {}}
-                    className={`absolute bottom-3 right-3 sm:bottom-5 sm:right-5 z-30 flex flex-col items-center pointer-events-none ${foxAnim ? 'fox-jumping' : 'fox-idle'}`}
+                    className={`absolute bottom-3 right-3 sm:right-6 z-30 flex flex-col items-center pointer-events-none ${foxAnim ? 'fox-jumping' : 'fox-idle'}`}
                   >
-                    <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-2 border-amber-300/50 shadow-[0_10px_25px_rgba(0,0,0,0.8)] bg-[#0b192c]">
-                      <img
-                        src="./fox.png.jpg"
-                        alt="3D Little Fox"
-                        onError={(e) => { e.target.replaceWith(document.createTextNode('🦊')); }}
-                        className="w-full h-full object-cover scale-110"
-                      />
+                    <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shadow-2xl border border-amber-300/30">
+                      <img src="./fox.png.jpg" alt="Magic Fox" className="w-full h-full object-cover" />
+                      {foxAnim && (
+                        <div
+                          className="absolute top-2 left-2 w-8 h-8"
+                          dangerouslySetInnerHTML={{ __html: selectedOrnament.svg }}
+                        />
+                      )}
                     </div>
-                    {foxAnim && (
-                      <span className="absolute -top-3 left-2 text-3xl animate-bounce drop-shadow-lg">{selectedOrnament.emoji}</span>
-                    )}
                   </div>
                 </div>
               </div>
             )}
 
-            {/* ОКНО ОПЛАТЫ И СОЗДАНИЯ ЖЕЛАНИЯ */}
+            {/* МОДАЛЬНОЕ ОКНО: ВЫБОР ИГРУШКИ И ОПЛАТА */}
             {clickCoords && (
               <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
                 <div className="bg-slate-900 border border-amber-400/40 rounded-3xl max-w-md w-full p-6 max-h-[90vh] overflow-y-auto shadow-2xl">
@@ -589,100 +498,117 @@
 
                   <div className="grid grid-cols-4 gap-2 mb-5">
                     {ORNAMENTS.map(orn => (
-                      <button key={orn.id} type="button" onClick={() => setSelectedOrnament(orn)} className={`p-2 rounded-2xl border flex flex-col items-center ${selectedOrnament.id === orn.id ? 'bg-amber-500/20 border-amber-400 scale-105' : 'bg-slate-800 border-slate-700'}`}>
-                        <span className="text-2xl">{orn.emoji}</span>
-                        <span className="text-[10px] text-center">{orn.name}</span>
+                      <button
+                        key={orn.id}
+                        type="button"
+                        onClick={() => setSelectedOrnament(orn)}
+                        className={`p-2 rounded-2xl border flex flex-col items-center gap-1 transition ${selectedOrnament.id === orn.id ? 'bg-amber-500/20 border-amber-400 scale-105' : 'bg-slate-800 border-slate-700'}`}
+                      >
+                        <div className="w-9 h-9" dangerouslySetInnerHTML={{ __html: orn.svg }} />
+                        <span className="text-[10px] text-center leading-tight">{orn.name}</span>
                       </button>
                     ))}
                   </div>
 
                   <h3 className="text-lg font-bold text-amber-300 mb-3">{t.step2}</h3>
 
-                  {/* ПЕРЕКЛЮЧАТЕЛЬ СПОСОБА ОПЛАТЫ */}
+                  {/* ВКЛАДКИ ОПЛАТЫ: REVOLUT / КРИПТА */}
                   <div className="grid grid-cols-2 gap-2 mb-4 bg-slate-800 p-1 rounded-xl">
-                    <button type="button" onClick={() => { setPayMethod('revolut'); setPaymentUnlocked(false); }} className={`py-2 rounded-lg text-xs font-bold transition ${payMethod === 'revolut' ? 'bg-blue-600 text-white' : 'text-slate-400'}`}>
-                      {t.tabRevolut}
+                    <button
+                      type="button"
+                      onClick={() => setPayTab('revolut')}
+                      className={`py-2 rounded-lg text-xs font-bold transition ${payTab === 'revolut' ? 'bg-blue-600 text-white' : 'text-slate-400'}`}
+                    >
+                      💳 {t.tabRevolut}
                     </button>
-                    <button type="button" onClick={() => { setPayMethod('crypto'); setPaymentUnlocked(false); }} className={`py-2 rounded-lg text-xs font-bold transition ${payMethod === 'crypto' ? 'bg-emerald-600 text-white' : 'text-slate-400'}`}>
-                      {t.tabCrypto}
+                    <button
+                      type="button"
+                      onClick={() => setPayTab('crypto')}
+                      className={`py-2 rounded-lg text-xs font-bold transition ${payTab === 'crypto' ? 'bg-emerald-600 text-white' : 'text-slate-400'}`}
+                    >
+                      🪙 {t.tabCrypto}
                     </button>
                   </div>
 
-                  {payMethod === 'revolut' ? (
-                    <div className="mb-4 space-y-2.5">
-                      <a
-                        href={REVOLUT_LINK}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={startRevolutPayment}
-                        className="block w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-center font-bold text-white shadow-lg"
-                      >
-                        💳 {t.payRevolut} (1 €) ↗
-                      </a>
-                      {revolutTimer > 0 && (
-                        <div className="text-xs text-center text-amber-300 animate-pulse">
-                          ⏳ {t.waitTimer} ({revolutTimer}s)...
-                        </div>
-                      )}
-                      {paymentUnlocked && (
+                  <form onSubmit={handleCreateWish} className="space-y-3">
+                    {payTab === 'revolut' ? (
+                      <>
+                        <a
+                          href={REVOLUT_LINK}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setRevolutOpened(true)}
+                          className="block w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-center font-bold text-white shadow-lg"
+                        >
+                          💳 {t.payRevolut} (1 €) ↗
+                        </a>
                         <input
                           required
                           placeholder={t.payerLabel}
                           value={payerName}
                           onChange={e => setPayerName(e.target.value)}
-                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-emerald-500/50 text-sm outline-none"
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm outline-none"
                         />
-                      )}
-                    </div>
-                  ) : (
-                    <div className="mb-4 space-y-2.5 bg-slate-800/80 p-3.5 rounded-2xl border border-emerald-500/30">
-                      <p className="text-xs text-slate-300">{t.cryptoDesc}</p>
-                      <div className="flex items-center gap-2 bg-slate-950 p-2 rounded-lg border border-slate-700">
-                        <code className="text-[11px] text-emerald-300 truncate flex-1">{CRYPTO_WALLET}</code>
-                        <button type="button" onClick={() => navigator.clipboard.writeText(CRYPTO_WALLET)} className="text-xs bg-slate-800 px-2 py-1 rounded text-white">Copy</button>
+                      </>
+                    ) : (
+                      <div className="bg-slate-800/80 p-3 rounded-xl border border-emerald-500/30 space-y-2">
+                        <p className="text-xs text-slate-300">{t.cryptoHint}</p>
+                        <div className="text-[11px] font-mono bg-slate-950 p-2 rounded-lg break-all text-emerald-300 select-all">
+                          {CRYPTO_WALLET}
+                        </div>
+                        <input
+                          required
+                          placeholder={t.txHashLabel}
+                          value={txHash}
+                          onChange={e => setTxHash(e.target.value)}
+                          className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs outline-none"
+                        />
                       </div>
-                      <input
-                        placeholder={t.txLabel}
-                        value={txHash}
-                        onChange={e => setTxHash(e.target.value)}
-                        className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs outline-none"
-                      />
-                      {!paymentUnlocked ? (
-                        <button
-                          type="button"
-                          disabled={cryptoChecking}
-                          onClick={verifyCryptoTx}
-                          className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold"
-                        >
-                          {cryptoChecking ? '⏳ Проверяем блокчейн...' : t.verifyCryptoBtn}
-                        </button>
-                      ) : (
-                        <div className="text-xs text-center text-emerald-400 font-bold">{t.cryptoVerified}</div>
-                      )}
-                    </div>
-                  )}
+                    )}
 
-                  <form onSubmit={handleCreateWish} className="space-y-3">
-                    <textarea required rows="3" placeholder={t.wishLabel} value={wishText} onChange={e => setWishText(e.target.value)} className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm outline-none" />
-                    <input required placeholder={t.contactLabel} value={contactInfo} onChange={e => setContactInfo(e.target.value)} className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm outline-none" />
+                    <textarea
+                      required
+                      rows="3"
+                      placeholder={t.wishLabel}
+                      value={wishText}
+                      onChange={e => setWishText(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm outline-none"
+                    />
+                    <input
+                      required
+                      placeholder={t.contactLabel}
+                      value={contactInfo}
+                      onChange={e => setContactInfo(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm outline-none"
+                    />
+
                     <button
                       type="submit"
-                      disabled={!paymentUnlocked}
-                      className={`w-full py-3.5 rounded-xl font-bold text-base transition ${paymentUnlocked ? 'bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg hover:opacity-95' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}`}
+                      disabled={payTab === 'revolut' && !revolutOpened}
+                      className={`w-full py-3.5 rounded-xl font-bold text-base transition ${
+                        payTab === 'revolut' && !revolutOpened
+                          ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
+                          : 'bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-lg hover:opacity-95'
+                      }`}
                     >
-                      {paymentUnlocked ? `🦊 ${t.readyBtn}` : t.lockedBtn}
+                      {payTab === 'revolut' && !revolutOpened ? t.waitPayBtn : `🦊 ${t.readyBtn}`}
                     </button>
                   </form>
                 </div>
               </div>
             )}
 
-            {/* ПРОСМОТР ЗАПИСКИ САНТОЙ */}
+            {/* ОКНО ПРОСМОТРА ЗАПИСКИ САНТОЙ */}
             {activeWishIndex !== null && wishes[activeWishIndex] && (
-              <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+              <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
                 <div className="bg-amber-50 text-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
                   <button onClick={() => setActiveWishIndex(null)} className="absolute top-4 right-4 text-slate-500 font-bold text-xl">✕</button>
-                  <div className="text-4xl text-center mb-2">{(ORNAMENTS.find(o => o.id === wishes[activeWishIndex].ornament_type) || ORNAMENTS[0]).emoji}</div>
+                  <div
+                    className="w-14 h-14 mx-auto mb-2"
+                    dangerouslySetInnerHTML={{
+                      __html: (ORNAMENTS.find(o => o.id === wishes[activeWishIndex].ornament_type) || ORNAMENTS[0]).svg
+                    }}
+                  />
                   <div className="text-xs text-center text-amber-800 font-bold mb-3">#{activeWishIndex + 1} / {wishes.length}</div>
                   <div className="bg-white p-4 rounded-2xl border border-amber-200 mb-4 text-center italic text-lg">«{wishes[activeWishIndex].wish_text}»</div>
                   <div className="text-sm text-center text-slate-700 mb-4">Контакт: <b>{wishes[activeWishIndex].contact_info}</b></div>
@@ -702,36 +628,29 @@
               </div>
             )}
 
-            {/* АДМИНКА ДЛЯ ОДОБРЕНИЯ REVOLUT-ПЛАТЕЖЕЙ */}
+            {/* АДМИН-ПАНЕЛЬ */}
             {view === 'admin' && (
               <div className="w-full max-w-3xl bg-slate-900 p-6 rounded-3xl border border-white/10">
                 <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-xl font-bold text-amber-300">🛡 Модерация платежей (Пароль: tuesday)</h2>
+                  <h2 className="text-xl font-bold text-amber-300">🛡 Админка: проверка платежей</h2>
                   <button onClick={() => setView('home')} className="text-sm bg-slate-800 px-3 py-1 rounded-lg">Закрыть</button>
                 </div>
                 <div className="space-y-3">
                   {allWishesAdmin.map(item => (
-                    <div key={item.id} className="p-3.5 bg-slate-800 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div key={item.id} className="p-3 bg-slate-800 rounded-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                       <div className="text-sm">
-                        <div className="flex items-center gap-2">
-                          <span className="text-amber-300 font-bold">Плательщик: {item.payer_name}</span>
-                          {item.is_approved ? (
-                            <span className="text-[11px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Одобрено ✅</span>
-                          ) : (
-                            <span className="text-[11px] bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Ждет проверки ⏳</span>
-                          )}
-                        </div>
-                        <div className="mt-1">Желание: {item.wish_text}</div>
+                        <div className="text-amber-300 font-bold">Отправитель: {item.payer_name}</div>
+                        <div>Желание: {item.wish_text}</div>
                         <div className="text-xs text-slate-400">Елка: {item.users?.first_name} ({item.users?.phone})</div>
                       </div>
                       <div className="flex gap-2">
                         {!item.is_approved && (
-                          <button onClick={() => approveWish(item.id)} className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 rounded-lg text-xs font-bold">
-                            Одобрить
+                          <button onClick={() => approveWishAdmin(item.id)} className="px-3 py-1.5 bg-emerald-600 rounded-lg text-xs font-bold">
+                            ✅ Одобрить
                           </button>
                         )}
-                        <button onClick={() => deleteUnpaidWish(item.id)} className="px-3 py-1.5 bg-red-600 hover:bg-red-500 rounded-lg text-xs font-bold">
-                          Удалить
+                        <button onClick={() => deleteUnpaidWish(item.id)} className="px-3 py-1.5 bg-red-600 rounded-lg text-xs font-bold">
+                          🗑 Удалить
                         </button>
                       </div>
                     </div>
