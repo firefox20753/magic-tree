@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Волшебный лес: твоя личная елка чудес 🦊🎄</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://unpkg.com"></script>
+  <script src="https://unpkg.com"></script>
+  <script src="https://unpkg.com"></script>
+  <script src="https://jsdelivr.net"></script>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    @keyframes snow { 0% { transform: translateY(-10vh); } 100% { transform: translateY(110vh); } }
+    .snowflake { position: fixed; top: -10px; color: white; pointer-events: none; animation: snow linear infinite; z-index: 5; opacity: 0.8; }
+    @keyframes sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+    .ornament-sway { transform-origin: top center; animation: sway 3s ease-in-out infinite; }
+    @keyframes foxJump {
+      0% { transform: translate(0, 0) scale(1); }
+      45% { transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(-10deg); }
+      100% { transform: translate(0, 0) scale(1); }
+    }
+    .fox-jumping { animation: foxJump 1.5s ease-in-out; }
+    @keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 0 8px #facc15); } 50% { filter: drop-shadow(0 0 18px #facc15); } }
+    .fulfilled-glow { animation: pulseGlow 2s infinite; }
+  </style>
+</head>
+<body class="bg-slate-950 text-white min-h-screen overflow-x-hidden select-none">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const SUPABASE_URL = 'https://supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_dC1SaHmXqkMmQfK2YFW8Jg_Ez_LirNN';
+    const REVOLUT_LINK = 'https://revolut.me';
+    const ADMIN_PIN = '2026';
+
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const LANGUAGES = [
+      { code: 'ru', name: 'Русский', flag: '🇷🇺' },
+      { code: 'lv', name: 'Latviešu', flag: '🇱🇻' },
+      { code: 'lt', name: 'Lietuvių', flag: '🇱🇹' },
+      { code: 'et', name: 'Eesti', flag: '🇪🇪' },
+      { code: 'en', name: 'English', flag: '🇬🇧' },
+      { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
+      { code: 'fr', name: 'Français', flag: '🇫🇷' },
+      { code: 'es', name: 'Español', flag: '🇪🇸' },
+      { code: 'it', name: 'Italiano', flag: '🇮🇹' },
+      { code: 'pt', name: 'Português', flag: '🇵🇹' },
+      { code: 'pl', name: 'Polski', flag: '🇵🇱' },
+      { code: 'uk', name: 'Українська', flag: '🇺🇦' },
+      { code: 'cs', name: 'Čeština', flag: '🇨🇿' },
+      { code: 'bg', name: 'Български', flag: '🇧🇬' },
+      { code: 'fi', name: 'Suomi', flag: '🇫🇮' },
+      { code: 'ja', name: '日本語', flag: '🇯🇵' },
+      { code: 'ko', name: '한국어', flag: '🇰🇷' },
+      { code: 'zh', name: '中文', flag: '🇨🇳' }
+    ];
+
+    const TEXTS = {
+      ru: {
+        title: "Волшебный лес: твоя личная елка чудес 🦊🎄",
+        subtitle: "Наряди свою новогоднюю елку желаниями всего за 1 € и поделись ссылкой с близкими. Выбери игрушку, загадай мечту — а наш Лисенок повесит ее на ветку, чтобы твой Тайный Санта смог исполнить ее в новом году!",
+        decorateBtn: "🎄 Украсить Ёлочку",
+        santaBtn: "🎅 Тайный Санта",
+        regTitle: "Создай свою елочку",
+        firstName: "Имя",
+        lastName: "Фамилия",
+        phone: "Номер телефона",
+        enterBtn: "Перейти к елке",
+        clickTreeHint: "✨ Нажми на любую ветку елки, чтобы выбрать место для игрушки!",
+        shareLink: "Скопировать ссылку для друзей",
+        copied: "Ссылка скопирована!",
+        step1: "1. Выбери игрушку",
+        step2: "2. Оплата 1 € и желание",
+        payRevolut: "Оплатить 1 € через Revolut",
+        payerLabel: "Твое имя в банке (для проверки платежа)",
+        wishLabel: "Твое новогоднее желание",
+        contactLabel: "Твой Telegram (@ник) или WhatsApp для Санты",
+        readyBtn: "Желание готово! (Лисенок вешает)",
+        santaTitle: "Режим Тайного Санты",
+        enterSlug: "Вставь ссылку или код елки друга",
+        openTree: "Открыть елку",
+        nextWish: "Далее ➡️",
+        fulfillWish: "🎁 Исполнить желание",
+        fulfilledMsg: "Здравствуйте, ваше желание исполнил тайный Санта! 🎉",
+        alreadyFulfilled: "Уже исполнено Тайным Сантой ✨"
+      },
+      en: {
+        title: "Magic Forest: Your Personal Tree of Wonders 🦊🎄",
+        subtitle: "Decorate your Christmas tree with wishes for just €1 and share the link with loved ones. Choose an ornament, make a wish — and our Little Fox will hang it on a branch so your Secret Santa can make it come true!",
+        decorateBtn: "🎄 Decorate Tree",
+        santaBtn: "🎅 Secret Santa",
+        regTitle: "Create Your Tree",
+        firstName: "First Name",
+        lastName: "Last Name",
+        phone: "Phone Number",
+        enterBtn: "Go to My Tree",
+        clickTreeHint: "✨ Click anywhere on the tree branches to place your ornament!",
+        shareLink: "Copy link for friends",
+        copied: "Link copied!",
+        step1: "1. Choose an ornament",
+        step2: "2. Pay €1 & Write Your Wish",
+        payRevolut: "Pay €1 via Revolut",
+        payerLabel: "Your name on the transfer (for verification)",
+        wishLabel: "Your New Year Wish",
+        contactLabel: "Your Telegram (@username) or WhatsApp for Santa",
+        readyBtn: "Wish Ready! (Fox hangs it)",
+        santaTitle: "Secret Santa Mode",
+        enterSlug: "Paste friend's tree code or link",
+        openTree: "Open Tree",
+        nextWish: "Next ➡️",
+        fulfillWish: "🎁 Fulfill This Wish",
+        fulfilledMsg: "Hello, your wish has been fulfilled by a Secret Santa! 🎉",
+        alreadyFulfilled: "Fulfilled by Secret Santa ✨"
+      },
+      lv: {
+        title: "Burvju mežs: tava personīgā brīnumu eglīte 🦊🎄",
+        subtitle: "Izrotā savu Jaungada eglīti ar vēlmēm tikai par 1 € un dalies ar saiti ar tuvajiem. Izvēlies rotājumu, iedomājies vēlēšanos — un mūsu Lapsēns to piekārs zarā, lai tavs Slepenais Ziemassvētku vecītis to piepildītu!",
+        decorateBtn: "🎄 Izrotāt Eglīti",
+        santaBtn: "🎅 Slepenais Vecītis",
+        regTitle: "Izveido savu eglīti",
+        firstName: "Vārds",
+        lastName: "Uzvārds",
+        phone: "Tālruņa numurs",
+        enterBtn: "Doties pie eglītes",
+        clickTreeHint: "✨ Uzklikšķini uz jebkura eglītes zara, lai izvēlētos vietu rotājumam!",
+        shareLink: "Kopēt saiti draugiem",
+        copied: "Saite nokopēta!",
+        step1: "1. Izvēlies rotājumu",
+        step2: "2. Samaksā 1 € un ieraksti vēlmi",
+        payRevolut: "Maksāt 1 € ar Revolut",
+        payerLabel: "Tavs vārds bankā (maksājuma pārbaudei)",
+        wishLabel: "Tava Jaungada vēlēšanās",
+        contactLabel: "Tavs Telegram (@niks) vai WhatsApp vecītim",
+        readyBtn: "Vēlēšanās gatava! (Lapsēns piekar)",
+        santaTitle: "Slepenā Vecīša režīms",
+        enterSlug: "Ievadi drauga eglītes kodu",
+        openTree: "Atvērt eglīti",
+        nextWish: "Tālāk ➡️",
+        fulfillWish: "🎁 Piepildīt vēlēšanos",
+        fulfilledMsg: "Sveiki, jūsu vēlēšanos piepildīja Slepenais Ziemassvētku vecītis! 🎉",
+        alreadyFulfilled: "Jau piepildījis Slepenais Vecītis ✨"
+      }
+    };
+
+    const ORNAMENTS = [
+      { id: 'bauble_red', name: 'Рубиновый шар', emoji: '🔴', style: 'from-red-500 to-red-900' },
+      { id: 'bauble_gold', name: 'Золотой шар', emoji: '🟡', style: 'from-amber-300 to-amber-700' },
+      { id: 'gingerbread', name: 'Пряник', emoji: '🍪', style: 'from-amber-600 to-orange-900' },
+      { id: 'pinecone', name: 'Шишка', emoji: '🌰', style: 'from-stone-500 to-stone-800' },
+      { id: 'star', name: 'Звезда', emoji: '⭐', style: 'from-yellow-300 to-amber-600' },
+      { id: 'icicle', name: 'Сосулька', emoji: '🧊', style: 'from-cyan-200 to-blue-600' },
+      { id: 'bell', name: 'Колокольчик', emoji: '🔔', style: 'from-yellow-400 to-yellow-700' },
+      { id: 'gift', name: 'Подарок', emoji: '🎁', style: 'from-emerald-400 to-emerald-800' }
+    ];
+
+    function App() {
+      const [lang, setLang] = useState('ru');
+      const t = TEXTS[lang] || TEXTS['en'];
+
+      const [view, setView] = useState('home');
+      const [targetUser, setTargetUser] = useState(null);
+      const [wishes, setWishes] = useState([]);
+      const [allWishesAdmin, setAllWishesAdmin] = useState([]);
+
+      const [firstName, setFirstName] = useState('');
+      const [lastName, setLastName] = useState('');
+      const [phone, setPhone] = useState('');
+
+      const [clickCoords, setClickCoords] = useState(null);
+      const [selectedOrnament, setSelectedOrnament] = useState(ORNAMENTS[0]);
+      const [wishText, setWishText] = useState('');
+      const [contactInfo, setContactInfo] = useState('');
+      const [payerName, setPayerName] = useState('');
+
+      const [foxAnim, setFoxAnim] = useState(null);
+      const [santaCode, setSantaCode] = useState('');
+      const [activeWishIndex, setActiveWishIndex] = useState(null);
+      const [notificationBanner, setNotificationBanner] = useState(false);
+      const [copied, setCopied] = useState(false);
+
+      useEffect(() => {
+        const params = new URLSearchParams(window.location.search);
+        const treeSlug = params.get('tree');
+        if (treeSlug) loadTreeBySlug(treeSlug, true);
+      }, []);
+
+      const loadTreeBySlug = async (slugInput, isSantaMode = false) => {
+        const cleanSlug = slugInput.includes('tree=') ? slugInput.split('tree=')[1] : slugInput.trim();
+        const { data: user } = await supabase.from('users').select('*').eq('slug', cleanSlug).single();
+        if (user) {
+          setTargetUser(user);
+const { data: userWishes } = await supabase.from('wishes').select('*').eq('user_id', user.id).order('created_at', { ascending: true });
+setWishes(userWishes || []);
+setView(isSantaMode ? 'santa_tree' : 'my_tree');
+if (!isSantaMode && userWishes) {
+const newlyFulfilled = userWishes.filter(w => w.is_fulfilled && !w.notified);
+if (newlyFulfilled.length > 0) {
+setNotificationBanner(true);
+window.confetti && window.confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+for (const w of newlyFulfilled) {
+await supabase.from('wishes').update({ notified: true }).eq('id', w.id);
+}
+}
+}
+} else {
+alert('Елочка не найдена! Проверь правильность ссылки.');
+}
+};
+const handleRegister = async (e) => {
+e.preventDefault();
+const cleanPhone = phone.replace(/\s+/g, '');
+const { data: existing } = await supabase.from('users').select('*').eq('phone', cleanPhone).single();
+if (existing) {
+loadTreeBySlug(existing.slug, false);
+return;
+}
+const slug = ${firstName.toLowerCase().replace(/[^a-z0-9]/g, 'fox')}-${Math.floor(1000 + Math.random() * 9000)};
+const { data: newUser } = await supabase.from('users').insert([{ first_name: firstName, last_name: lastName, phone: cleanPhone, slug }]).select().single();
+if (newUser) {
+setTargetUser(newUser);
+setWishes([]);
+setView('my_tree');
+}
+};
+const handleTreeClick = (e) => {
+if (view !== 'my_tree') return;
+const rect = e.currentTarget.getBoundingClientRect();
+const x = ((e.clientX - rect.left) / rect.width) * 100;
+const y = ((e.clientY - rect.top) / rect.height) * 100;
+if (y > 12 && y < 82 && x > 20 && x < 80) setClickCoords({ x, y });
+};
+const handleCreateWish = async (e) => {
+e.preventDefault();
+const tx = ${(clickCoords.x - 75) * 3}px;
+const ty = ${(clickCoords.y - 82) * 4}px;
+setFoxAnim({ tx, ty });
+const { data: savedWish } = await supabase.from('wishes').insert([{
+user_id: targetUser.id,
+ornament_type: selectedOrnament.id,
+wish_text: wishText,
+contact_info: contactInfo,
+payer_name: payerName,
+pos_x: clickCoords.x,
+pos_y: clickCoords.y
+}]).select().single();
+setTimeout(() => {
+if (savedWish) setWishes(prev => [...prev, savedWish]);
+setFoxAnim(null);
+setClickCoords(null);
+setWishText('');
+window.confetti && window.confetti({ particleCount: 50, spread: 60 });
+}, 1200);
+};
+const handleFulfillWish = async (wishId) => {
+await supabase.from('wishes').update({ is_fulfilled: true, fulfilled_at: new Date().toISOString() }).eq('id', wishId);
+setWishes(prev => prev.map(w => w.id === wishId ? { ...w, is_fulfilled: true } : w));
+window.confetti && window.confetti({ particleCount: 80, spread: 70 });
+setActiveWishIndex(null);
+};
+const openAdminPanel = async () => {
+const pin = prompt('Введи пин-код администратора:');
+if (pin === ADMIN_PIN) {
+const { data } = await supabase.from('wishes').select('*, users(first_name, last_name, phone)').order('created_at', { ascending: false });
+setAllWishesAdmin(data || []);
+setView('admin');
+}
+};
+const deleteUnpaidWish = async (id) => {
+if (!confirm('Удалить эту игрушку (если платеж не поступил)?')) return;
+await supabase.from('wishes').delete().eq('id', id);
+setAllWishesAdmin(prev => prev.filter(w => w.id !== id));
+};
+const copyShareUrl = () => {
+navigator.clipboard.writeText(${window.location.origin}?tree=${targetUser.slug});
+setCopied(true);
+setTimeout(() => setCopied(false), 2500);
+};
+return (
+
+{[...Array(20)].map((_, i) => (
+<div key={i} className="snowflake" style={{
+left: ${(i * 5) % 100}%,
+animationDuration: ${7 + (i % 6)}s,
+animationDelay: ${i * 0.4}s,
+fontSize: ${12 + (i % 10)}px
+}}>❄
+))}
+<button onClick={() => setView('home')} className="text-amber-300 font-bold text-lg flex items-center gap-2">
+🦊 MagicTree
+
+<select value={lang} onChange={(e) => setLang(e.target.value)} className="bg-slate-900 border border-amber-500/40 text-sm rounded-xl px-3 py-1.5 text-amber-100">
+{LANGUAGES.map(l => {l.flag} {l.name})}
+
+
+
+{t.title}
+{t.subtitle}
+{notificationBanner && (
+
+🎅✨
+{t.fulfilledMsg}
+<button onClick={() => setNotificationBanner(false)} className="ml-2 font-bold">✕
+
+)}
+{view === 'home' && (
+
+<button onClick={() => setView('register')} className="px-8 py-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-green-700 border border-emerald-300/40 shadow-xl text-xl font-bold hover:scale-105 transition">
+{t.decorateBtn}
+
+<button onClick={() => setView('santa_search')} className="px-8 py-5 rounded-2xl bg-gradient-to-r from-red-600 to-rose-700 border border-rose-300/40 shadow-xl text-xl font-bold hover:scale-105 transition">
+{t.santaBtn}
+
+
+)}
+{view === 'register' && (
+
+{t.regTitle}
+<input required placeholder={t.firstName} value={firstName} onChange={e => setFirstName(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none" />
+<input required placeholder={t.lastName} value={lastName} onChange={e => setLastName(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none" />
+<input required type="tel" placeholder={t.phone} value={phone} onChange={e => setPhone(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 outline-none" />
+
+{t.enterBtn}
+
+
+)}
+{view === 'santa_search' && (
+
+{t.santaTitle}
+<input placeholder={t.enterSlug} value={santaCode} onChange={e => setSantaCode(e.target.value)} className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 mb-4 outline-none" />
+<button onClick={() => loadTreeBySlug(santaCode, true)} className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 font-bold text-lg">
+{t.openTree}
+
+
+)}
+{(view === 'my_tree' || view === 'santa_tree') && targetUser && (
+
+
+🎄 {targetUser.first_name} {targetUser.last_name}
+{view === 'my_tree' && (
+
+🔗 {copied ? t.copied : t.shareLink}
+
+)}
+{view === 'my_tree' && {t.clickTreeHint}}
+<div onClick={handleTreeClick} className={relative w-full max-w-2xl h-[540px] sm:h-[600px] rounded-3xl overflow-hidden border-2 border-amber-400/30 shadow-2xl bg-gradient-to-b from-[#0b192c] via-[#102a43] to-[#cbd5e1] ${view === 'my_tree' ? 'cursor-crosshair' : ''}}>
+
+
+
+
+
+
+
+
+{wishes.map((w, idx) => {
+const orn = ORNAMENTS.find(o => o.id === w.ornament_type) || ORNAMENTS[0];
+return (
+<button
+key={w.id}
+onClick={(e) => { e.stopPropagation(); setActiveWishIndex(idx); }}
+style={{ left: ${w.pos_x}%, top: ${w.pos_y}% }}
+className={absolute -translate-x-1/2 -translate-y-1/2 ornament-sway z-20 ${w.is_fulfilled ? 'fulfilled-glow' : ''}}
+>
+<div className={w-10 h-10 rounded-full bg-gradient-to-br ${orn.style} border-2 ${w.is_fulfilled ? 'border-yellow-300' : 'border-white/70'} shadow-lg flex items-center justify-center text-xl hover:scale-125 transition}>
+{orn.emoji}
+
+
+);
+})}
+<div style={foxAnim ? { '--tx': foxAnim.tx, '--ty': foxAnim.ty } : {}} className={absolute bottom-5 right-6 z-30 flex flex-col items-center pointer-events-none ${foxAnim ? 'fox-jumping' : ''}}>
+
+🦊
+{foxAnim && {selectedOrnament.emoji}}
+
+Хранитель елки
+
+
+
+)}
+{clickCoords && (
+
+
+
+{t.step1}
+<button onClick={() => setClickCoords(null)} className="text-slate-400 text-xl">✕
+
+
+{ORNAMENTS.map(orn => (
+<button key={orn.id} type="button" onClick={() => setSelectedOrnament(orn)} className={p-2 rounded-2xl border flex flex-col items-center ${selectedOrnament.id === orn.id ? 'bg-amber-500/20 border-amber-400' : 'bg-slate-800 border-slate-700'}}>
+{orn.emoji}
+{orn.name}
+
+))}
+
+{t.step2}
+
+💳 {t.payRevolut} (1 €) ↗
+
+
+<input required placeholder={t.payerLabel} value={payerName} onChange={e => setPayerName(e.target.value)} className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm outline-none" />
+<textarea required rows="3" placeholder={t.wishLabel} value={wishText} onChange={e => setWishText(e.target.value)} className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm outline-none" />
+<input required placeholder={t.contactLabel} value={contactInfo} onChange={e => setContactInfo(e.target.value)} className="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm outline-none" />
+
+🦊 {t.readyBtn}
+
+
+
+
+)}
+{activeWishIndex !== null && wishes[activeWishIndex] && (
+
+
+<button onClick={() => setActiveWishIndex(null)} className="absolute top-4 right-4 text-slate-500 font-bold text-xl">✕
+{(ORNAMENTS.find(o => o.id === wishes[activeWishIndex].ornament_type) || ORNAMENTS[0]).emoji}
+#{activeWishIndex + 1} / {wishes.length}
+«{wishes[activeWishIndex].wish_text}»
+Контакт: {wishes[activeWishIndex].contact_info}
+{wishes[activeWishIndex].is_fulfilled ? (
+{t.alreadyFulfilled}
+) : (
+view === 'santa_tree' && (
+<button onClick={() => handleFulfillWish(wishes[activeWishIndex].id)} className="w-full py-3 rounded-xl bg-red-600 text-white font-bold mb-3">
+{t.fulfillWish}
+
+)
+)}
+<button onClick={() => setActiveWishIndex((activeWishIndex + 1) % wishes.length)} className="w-full py-2.5 rounded-xl bg-amber-200 text-amber-950 font-bold">
+{t.nextWish}
+
+
+
+)}
+{view === 'admin' && (
+
+
+🛡 Проверка платежей Revolut
+<button onClick={() => setView('home')} className="text-sm bg-slate-800 px-3 py-1 rounded-lg">Закрыть
+
+
+{allWishesAdmin.map(item => (
+
+
+Отправитель: {item.payer_name}
+Желание: {item.wish_text}
+Елка: {item.users?.first_name} ({item.users?.phone})
+
+<button onClick={() => deleteUnpaidWish(item.id)} className="px-3 py-1.5 bg-red-600 rounded-lg text-xs font-bold">Удалить
+
+))}
+
+
+)}
+Admin
+
+
+);
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
