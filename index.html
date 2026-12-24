@@ -44,17 +44,17 @@
     }
     @keyframes pulseGlow {
       0%, 100% { filter: drop-shadow(0 0 8px #facc15); }
-      50% { filter: drop-shadow(0 0 20px #fef08a); }
+      50% { filter: drop-shadow(0 0 22px #fef08a); }
     }
     .fulfilled-glow {
       animation: pulseGlow 2s infinite;
     }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+    @keyframes garlandBlink {
+      0%, 100% { opacity: 0.4; transform: scale(0.85); }
       50% { opacity: 1; transform: scale(1.2); }
     }
-    .star-twinkle {
-      animation: twinkle 3s ease-in-out infinite;
+    .garland-light {
+      animation: garlandBlink 2.2s ease-in-out infinite;
     }
   </style>
 </head>
@@ -102,6 +102,7 @@
       lastName: "Last Name",
       phone: "Phone Number",
       enterBtn: "Go to My Tree",
+      loadingBtn: "Loading...",
       clickTreeHint: "✨ Click anywhere on the tree branches to place your ornament!",
       shareLink: "Copy link for friends",
       copied: "Link copied!",
@@ -133,6 +134,7 @@
         lastName: "Фамилия",
         phone: "Номер телефона",
         enterBtn: "Перейти к елке",
+        loadingBtn: "Открываем елочку...",
         clickTreeHint: "✨ Нажми на любую ветку елки, чтобы выбрать место для игрушки!",
         shareLink: "Скопировать ссылку для друзей",
         copied: "Ссылка скопирована!",
@@ -162,6 +164,7 @@
         lastName: "Uzvārds",
         phone: "Tālruņa numurs",
         enterBtn: "Doties pie eglītes",
+        loadingBtn: "Atveram eglīti...",
         clickTreeHint: "✨ Uzklikšķini uz jebkura eglītes zara, lai izvēlētos vietu rotājumam!",
         shareLink: "Kopēt saiti draugiem",
         copied: "Saite nokopēta!",
@@ -181,218 +184,22 @@
         alreadyFulfilled: "Jau piepildījis Slepenais Vecītis ✨",
         contactSanta: "Kontakts:"
       },
-      lt: {
-        ...BASE_EN,
-        title: "Stebuklingas miškas: tavo stebuklų eglutė 🦊🎄",
-        decorateBtn: "🎄 Papuošti eglutę",
-        santaBtn: "🎅 Slaptasis Kalėdų Senelis",
-        regTitle: "Sukurk savo eglutę",
-        firstName: "Vardas",
-        lastName: "Pavardė",
-        phone: "Telefono numeris",
-        enterBtn: "Eiti prie eglutės",
-        nextWish: "Kitas ➡️",
-        fulfillWish: "🎁 Išpildyti norą",
-        fulfilledMsg: "Sveiki, jūsų norą išpildė Slaptasis Kalėdų Senelis! 🎉"
-      },
-      et: {
-        ...BASE_EN,
-        title: "Võlumets: sinu isiklik imede kuusk 🦊🎄",
-        decorateBtn: "🎄 Ehi kuusk",
-        santaBtn: "🎅 Salajane Jõuluvana",
-        regTitle: "Loo oma kuusk",
-        firstName: "Eesnimi",
-        lastName: "Perekonnanimi",
-        phone: "Telefoninumber",
-        enterBtn: "Mine kuuse juurde",
-        nextWish: "Järgmine ➡️",
-        fulfillWish: "🎁 Täida soov",
-        fulfilledMsg: "Tere, teie soovi täitis Salajane Jõuluvana! 🎉"
-      },
+      lt: { ...BASE_EN, title: "Stebuklingas miškas: tavo stebuklų eglutė 🦊🎄", decorateBtn: "🎄 Papuošti eglutę", santaBtn: "🎅 Slaptasis Kalėdų Senelis", regTitle: "Sukurk savo eglutę", firstName: "Vardas", lastName: "Pavardė", phone: "Telefono numeris", enterBtn: "Eiti prie eglutės", nextWish: "Kitas ➡️", fulfillWish: "🎁 Išpildyti norą", fulfilledMsg: "Sveiki, jūsų norą išpildė Slaptasis Kalėdų Senelis! 🎉" },
+      et: { ...BASE_EN, title: "Võlumets: sinu isiklik imede kuusk 🦊🎄", decorateBtn: "🎄 Ehi kuusk", santaBtn: "🎅 Salajane Jõuluvana", regTitle: "Loo oma kuusk", firstName: "Eesnimi", lastName: "Perekonnanimi", phone: "Telefoninumber", enterBtn: "Mine kuuse juurde", nextWish: "Järgmine ➡️", fulfillWish: "🎁 Täida soov", fulfilledMsg: "Tere, teie soovi täitis Salajane Jõuluvana! 🎉" },
       en: BASE_EN,
-      de: {
-        ...BASE_EN,
-        title: "Zauberwald: Dein persönlicher Wunderbaum 🦊🎄",
-        decorateBtn: "🎄 Baum schmücken",
-        santaBtn: "🎅 Wichtel (Secret Santa)",
-        regTitle: "Erstelle deinen Baum",
-        firstName: "Vorname",
-        lastName: "Nachname",
-        phone: "Telefonnummer",
-        enterBtn: "Zu meinem Baum",
-        nextWish: "Weiter ➡️",
-        fulfillWish: "🎁 Wunsch erfüllen",
-        fulfilledMsg: "Hallo, Ihr Wunsch wurde von einem Secret Santa erfüllt! 🎉"
-      },
-      fr: {
-        ...BASE_EN,
-        title: "Forêt Magique : Votre Sapin des Merveilles 🦊🎄",
-        decorateBtn: "🎄 Décorer le sapin",
-        santaBtn: "🎅 Père Noël Secret",
-        regTitle: "Créer votre sapin",
-        firstName: "Prénom",
-        lastName: "Nom",
-        phone: "Numéro de téléphone",
-        enterBtn: "Aller à mon sapin",
-        nextWish: "Suivant ➡️",
-        fulfillWish: "🎁 Exaucer ce vœu",
-        fulfilledMsg: "Bonjour, votre vœu a été exaucé par un Père Noël Secret ! 🎉"
-      },
-      es: {
-        ...BASE_EN,
-        title: "Bosque Mágico: Tu Árbol de los Deseos 🦊🎄",
-        decorateBtn: "🎄 Decorar el árbol",
-        santaBtn: "🎅 Amigo Invisible",
-        regTitle: "Crea tu árbol",
-        firstName: "Nombre",
-        lastName: "Apellido",
-        phone: "Número de teléfono",
-        enterBtn: "Ir a mi árbol",
-        nextWish: "Siguiente ➡️",
-        fulfillWish: "🎁 Cumplir deseo",
-        fulfilledMsg: "¡Hola, tu deseo ha sido cumplido por un Santa Secreto! 🎉"
-      },
-      it: {
-        ...BASE_EN,
-        title: "Foresta Magica: Il tuo Albero delle Meraviglie 🦊🎄",
-        decorateBtn: "🎄 Decora l'albero",
-        santaBtn: "🎅 Babbo Natale Segreto",
-        regTitle: "Crea il tuo albero",
-        firstName: "Nome",
-        lastName: "Cognome",
-        phone: "Numero di telefono",
-        enterBtn: "Vai al mio albero",
-        nextWish: "Avanti ➡️",
-        fulfillWish: "🎁 Realizza desiderio",
-        fulfilledMsg: "Ciao, il tuo desiderio è stato esaudito da un Babbo Natale Segreto! 🎉"
-      },
-      pt: {
-        ...BASE_EN,
-        title: "Floresta Mágica: Sua Árvore dos Desejos 🦊🎄",
-        decorateBtn: "🎄 Decorar a árvore",
-        santaBtn: "🎅 Amigo Secreto",
-        regTitle: "Crie sua árvore",
-        firstName: "Nome",
-        lastName: "Sobrenome",
-        phone: "Número de telefone",
-        enterBtn: "Ir para minha árvore",
-        nextWish: "Próximo ➡️",
-        fulfillWish: "🎁 Realizar desejo",
-        fulfilledMsg: "Olá, seu desejo foi realizado por um Amigo Secreto! 🎉"
-      },
-      pl: {
-        ...BASE_EN,
-        title: "Magiczny Las: Twoja Choinka Cudów 🦊🎄",
-        decorateBtn: "🎄 Udekoruj choinkę",
-        santaBtn: "🎅 Tajemniczy Mikołaj",
-        regTitle: "Stwórz swoją choinkę",
-        firstName: "Imię",
-        lastName: "Nazwisko",
-        phone: "Numer telefonu",
-        enterBtn: "Przejdź do choinki",
-        nextWish: "Dalej ➡️",
-        fulfillWish: "🎁 Spełnij życzenie",
-        fulfilledMsg: "Witaj, Twoje życzenie zostało spełnione przez Tajemniczego Mikołaja! 🎉"
-      },
-      uk: {
-        ...BASE_EN,
-        title: "Чарівний ліс: твоя особиста ялинка чудес 🦊🎄",
-        subtitle: "Прикрась свою новорічну ялинку бажаннями всього за 1 € та поділися посиланням із близькими. Обери іграшку, загадай мрію — а наше Лисеня повісить її на гілку, щоб твій Таємний Санта зміг здійснити її у новому році!",
-        decorateBtn: "🎄 Прикрасити Ялинку",
-        santaBtn: "🎅 Таємний Санта",
-        regTitle: "Створи свою ялинку",
-        firstName: "Ім'я",
-        lastName: "Прізвище",
-        phone: "Номер телефону",
-        enterBtn: "Перейти до ялинки",
-        nextWish: "Далі ➡️",
-        fulfillWish: "🎁 Здійснити бажання",
-        fulfilledMsg: "Вітаємо, ваше бажання здійснив таємний Санта! 🎉"
-      },
-      cs: {
-        ...BASE_EN,
-        title: "Kouzelný les: Tvůj strom zázraků 🦊🎄",
-        decorateBtn: "🎄 Ozdobit stromeček",
-        santaBtn: "🎅 Tajný Santa",
-        regTitle: "Vytvoř si stromeček",
-        firstName: "Jméno",
-        lastName: "Příjmení",
-        phone: "Telefonní číslo",
-        enterBtn: "Přejít ke stromečku",
-        nextWish: "Další ➡️",
-        fulfillWish: "🎁 Splnit přání",
-        fulfilledMsg: "Dobrý den, vaše přání splnil Tajný Santa! 🎉"
-      },
-      bg: {
-        ...BASE_EN,
-        title: "Вълшебна гора: твоята елха на чудесата 🦊🎄",
-        decorateBtn: "🎄 Украси елхата",
-        santaBtn: "🎅 Таен Дядо Коледа",
-        regTitle: "Създай своя елха",
-        firstName: "Име",
-        lastName: "Фамилия",
-        phone: "Телефонен номер",
-        enterBtn: "Към елхата",
-        nextWish: "Напред ➡️",
-        fulfillWish: "🎁 Изпълни желанието",
-        fulfilledMsg: "Здравейте, вашето желание беше изпълнено от Таен Дядо Коледа! 🎉"
-      },
-      fi: {
-        ...BASE_EN,
-        title: "Taikametsä: Henkilökohtainen ihmeiden kuusesi 🦊🎄",
-        decorateBtn: "🎄 Koristele kuusi",
-        santaBtn: "🎅 Salainen Joulupukki",
-        regTitle: "Luo oma kuusi",
-        firstName: "Etunimi",
-        lastName: "Sukunimi",
-        phone: "Puhelinnumero",
-        enterBtn: "Siirry kuuseen",
-        nextWish: "Seuraava ➡️",
-        fulfillWish: "🎁 Toteuta toive",
-        fulfilledMsg: "Hei, Salainen Joulupukki on toteuttanut toiveesi! 🎉"
-      },
-      ja: {
-        ...BASE_EN,
-        title: "魔法の森：あなただけの奇跡のクリスマスツリー 🦊🎄",
-        decorateBtn: "🎄 ツリーを飾る",
-        santaBtn: "🎅 シークレットサンタ",
-        regTitle: "ツリーを作成",
-        firstName: "名",
-        lastName: "姓",
-        phone: "電話番号",
-        enterBtn: "ツリーへ進む",
-        nextWish: "次へ ➡️",
-        fulfillWish: "🎁 願いを叶える",
-        fulfilledMsg: "こんにちは、シークレットサンタがあなたの願いを叶えました！ 🎉"
-      },
-      ko: {
-        ...BASE_EN,
-        title: "마법의 숲: 나만의 기적의 크리스마스 트리 🦊🎄",
-        decorateBtn: "🎄 트리 꾸미기",
-        santaBtn: "🎅 비밀 산타",
-        regTitle: "내 트리 만들기",
-        firstName: "이름",
-        lastName: "성",
-        phone: "전화번호",
-        enterBtn: "트리로 이동",
-        nextWish: "다음 ➡️",
-        fulfillWish: "🎁 소원 들어주기",
-        fulfilledMsg: "안녕하세요, 비밀 산타가 당신의 소원을 이루어 주었습니다! 🎉"
-      },
-      zh: {
-        ...BASE_EN,
-        title: "魔法森林：你的专属奇迹圣诞树 🦊🎄",
-        decorateBtn: "🎄 装饰圣诞树",
-        santaBtn: "🎅 神秘圣诞老人",
-        regTitle: "创建你的圣诞树",
-        firstName: "名字",
-        lastName: "姓氏",
-        phone: "电话号码",
-        enterBtn: "前往圣诞树",
-        nextWish: "下一个 ➡️",
-        fulfillWish: "🎁 实现愿望",
-        fulfilledMsg: "您好，神秘圣诞老人已经实现了您的愿望！ 🎉"
-      }
+      de: { ...BASE_EN, title: "Zauberwald: Dein persönlicher Wunderbaum 🦊🎄", decorateBtn: "🎄 Baum schmücken", santaBtn: "🎅 Wichtel (Secret Santa)", regTitle: "Erstelle deinen Baum", firstName: "Vorname", lastName: "Nachname", phone: "Telefonnummer", enterBtn: "Zu meinem Baum", nextWish: "Weiter ➡️", fulfillWish: "🎁 Wunsch erfüllen", fulfilledMsg: "Hallo, Ihr Wunsch wurde von einem Secret Santa erfüllt! 🎉" },
+      fr: { ...BASE_EN, title: "Forêt Magique : Votre Sapin des Merveilles 🦊🎄", decorateBtn: "🎄 Décorer le sapin", santaBtn: "🎅 Père Noël Secret", regTitle: "Créer votre sapin", firstName: "Prénom", lastName: "Nom", phone: "Numéro de téléphone", enterBtn: "Aller à mon sapin", nextWish: "Suivant ➡️", fulfillWish: "🎁 Exaucer ce vœu", fulfilledMsg: "Bonjour, votre vœu a été exaucé par un Père Noël Secret ! 🎉" },
+      es: { ...BASE_EN, title: "Bosque Mágico: Tu Árbol de los Deseos 🦊🎄", decorateBtn: "🎄 Decorar el árbol", santaBtn: "🎅 Amigo Invisible", regTitle: "Crea tu árbol", firstName: "Nombre", lastName: "Apellido", phone: "Número de teléfono", enterBtn: "Ir a mi árbol", nextWish: "Siguiente ➡️", fulfillWish: "🎁 Cumplir deseo", fulfilledMsg: "¡Hola, tu deseo ha sido cumplido por un Santa Secreto! 🎉" },
+      it: { ...BASE_EN, title: "Foresta Magica: Il tuo Albero delle Meraviglie 🦊🎄", decorateBtn: "🎄 Decora l'albero", santaBtn: "🎅 Babbo Natale Segreto", regTitle: "Crea il tuo albero", firstName: "Nome", lastName: "Cognome", phone: "Numero di telefono", enterBtn: "Vai al mio albero", nextWish: "Avanti ➡️", fulfillWish: "🎁 Realizza desiderio", fulfilledMsg: "Ciao, il tuo desiderio è stato esaudito da un Babbo Natale Segreto! 🎉" },
+      pt: { ...BASE_EN, title: "Floresta Mágica: Sua Árvore dos Desejos 🦊🎄", decorateBtn: "🎄 Decorar a árvore", santaBtn: "🎅 Amigo Secreto", regTitle: "Crie sua árvore", firstName: "Nome", lastName: "Sobrenome", phone: "Número de telefone", enterBtn: "Ir para minha árvore", nextWish: "Próximo ➡️", fulfillWish: "🎁 Realizar desejo", fulfilledMsg: "Olá, seu desejo foi realizado por um Amigo Secreto! 🎉" },
+      pl: { ...BASE_EN, title: "Magiczny Las: Twoja Choinka Cudów 🦊🎄", decorateBtn: "🎄 Udekoruj choinkę", santaBtn: "🎅 Tajemniczy Mikołaj", regTitle: "Stwórz swoją choinkę", firstName: "Imię", lastName: "Nazwisko", phone: "Numer telefonu", enterBtn: "Przejdź do choinki", nextWish: "Dalej ➡️", fulfillWish: "🎁 Spełnij życzenie", fulfilledMsg: "Witaj, Twoje życzenie zostało spełnione przez Tajemniczego Mikołaja! 🎉" },
+      uk: { ...BASE_EN, title: "Чарівний ліс: твоя особиста ялинка чудес 🦊🎄", subtitle: "Прикрась свою новорічну ялинку бажаннями всього за 1 € та поділися посиланням із близькими. Обери іграшку, загадай мрію — а наше Лисеня повісить її на гілку, щоб твій Таємний Санта зміг здійснити її у новому році!", decorateBtn: "🎄 Прикрасити Ялинку", santaBtn: "🎅 Таємний Санта", regTitle: "Створи свою ялинку", firstName: "Ім'я", lastName: "Прізвище", phone: "Номер телефону", enterBtn: "Перейти до ялинки", nextWish: "Далі ➡️", fulfillWish: "🎁 Здійснити бажання", fulfilledMsg: "Вітаємо, ваше бажання здійснив таємний Санта! 🎉" },
+      cs: { ...BASE_EN, title: "Kouzelný les: Tvůj strom zázraků 🦊🎄", decorateBtn: "🎄 Ozdobit stromeček", santaBtn: "🎅 Tajný Santa", regTitle: "Vytvoř si stromeček", firstName: "Jméno", lastName: "Příjmení", phone: "Telefonní číslo", enterBtn: "Přejít ke stromečku", nextWish: "Další ➡️", fulfillWish: "🎁 Splnit přání", fulfilledMsg: "Dobrý den, vaše přání splnil Tajný Santa! 🎉" },
+      bg: { ...BASE_EN, title: "Вълшебна гора: твоята елха на чудесата 🦊🎄", decorateBtn: "🎄 Украси елхата", santaBtn: "🎅 Таен Дядо Коледа", regTitle: "Създай своя елха", firstName: "Име", lastName: "Фамилия", phone: "Телефонен номер", enterBtn: "Към елхата", nextWish: "Напред ➡️", fulfillWish: "🎁 Изпълни желанието", fulfilledMsg: "Здравейте, вашето желание беше изпълнено от Таен Дядо Коледа! 🎉" },
+      fi: { ...BASE_EN, title: "Taikametsä: Henkilökohtainen ihmeiden kuusesi 🦊🎄", decorateBtn: "🎄 Koristele kuusi", santaBtn: "🎅 Salainen Joulupukki", regTitle: "Luo oma kuusi", firstName: "Etunimi", lastName: "Sukunimi", phone: "Puhelinnumero", enterBtn: "Siirry kuuseen", nextWish: "Seuraava ➡️", fulfillWish: "🎁 Toteuta toive", fulfilledMsg: "Hei, Salainen Joulupukki on toteuttanut toiveesi! 🎉" },
+      ja: { ...BASE_EN, title: "魔法の森：あなただけの奇跡のクリスマスツリー 🦊🎄", decorateBtn: "🎄 ツリーを飾る", santaBtn: "🎅 シークレットサンタ", regTitle: "ツリーを作成", firstName: "名", lastName: "姓", phone: "電話番号", enterBtn: "ツリーへ進む", nextWish: "次へ ➡️", fulfillWish: "🎁 願いを叶える", fulfilledMsg: "こんにちは、シークレットサンタがあなたの願いを叶えました！ 🎉" },
+      ko: { ...BASE_EN, title: "마법의 숲: 나만의 기적의 크리스마스 트리 🦊🎄", decorateBtn: "🎄 트리 꾸미기", santaBtn: "🎅 비밀 산타", regTitle: "내 트리 만들기", firstName: "이름", lastName: "성", phone: "전화번호", enterBtn: "트리로 이동", nextWish: "다음 ➡️", fulfillWish: "🎁 소원 들어주기", fulfilledMsg: "안녕하세요, 비밀 산타가 당신의 소원을 이루어 주었습니다! 🎉" },
+      zh: { ...BASE_EN, title: "魔法森林：你的专属奇迹圣诞树 🦊🎄", decorateBtn: "🎄 装饰圣诞树", santaBtn: "🎅 神秘圣诞老人", regTitle: "创建你的圣诞树", firstName: "名字", lastName: "姓氏", phone: "电话号码", enterBtn: "前往圣诞树", nextWish: "下一个 ➡️", fulfillWish: "🎁 实现愿望", fulfilledMsg: "您好，神秘圣诞老人已经实现了您的愿望！ 🎉" }
     };
 
     const ORNAMENTS = [
@@ -411,6 +218,7 @@
       const t = TEXTS[lang] || TEXTS['en'];
 
       const [view, setView] = useState('home');
+      const [loading, setLoading] = useState(false);
       const [targetUser, setTargetUser] = useState(null);
       const [wishes, setWishes] = useState([]);
       const [allWishesAdmin, setAllWishesAdmin] = useState([]);
@@ -440,8 +248,12 @@
       }, []);
 
       const loadTreeBySlug = async (slugInput, isSantaMode = false) => {
-        const cleanSlug = slugInput.includes('tree=') ? slugInput.split('tree=')[1] : slugInput.trim();
-        const { data: user } = await supabase.from('users').select('*').eq('slug', cleanSlug).single();
+        const cleanSlug = slugInput.includes('tree=') ? slugInput.split('tree=')[1].trim() : slugInput.trim();
+        const { data: user, error } = await supabase.from('users').select('*').eq('slug', cleanSlug).maybeSingle();
+        if (error) {
+          alert('Ошибка загрузки: ' + error.message);
+          return;
+        }
         if (user) {
           setTargetUser(user);
           const { data: userWishes } = await supabase
@@ -471,23 +283,53 @@
 
       const handleRegister = async (e) => {
         e.preventDefault();
-        const cleanPhone = phone.replace(/\s+/g, '');
-        const { data: existing } = await supabase.from('users').select('*').eq('phone', cleanPhone).single();
-        if (existing) {
-          loadTreeBySlug(existing.slug, false);
-          return;
-        }
-        const slug = `${firstName.toLowerCase().replace(/[^a-z0-9]/g, 'fox')}-${Math.floor(1000 + Math.random() * 9000)}`;
-        const { data: newUser } = await supabase
-          .from('users')
-          .insert([{ first_name: firstName, last_name: lastName, phone: cleanPhone, slug }])
-          .select()
-          .single();
+        if (loading) return;
+        setLoading(true);
+        try {
+          const cleanPhone = phone.replace(/\s+/g, '').trim();
+          const { data: existing, error: fetchErr } = await supabase
+            .from('users')
+            .select('*')
+            .eq('phone', cleanPhone)
+            .maybeSingle();
 
-        if (newUser) {
-          setTargetUser(newUser);
-          setWishes([]);
-          setView('my_tree');
+          if (fetchErr) {
+            alert('Ошибка проверки базы данных: ' + fetchErr.message);
+            setLoading(false);
+            return;
+          }
+
+          if (existing) {
+            await loadTreeBySlug(existing.slug, false);
+            setLoading(false);
+            return;
+          }
+
+          const cleanFirst = firstName.trim();
+          const cleanLast = lastName.trim();
+          const slug = `${cleanFirst.toLowerCase().replace(/[^a-z0-9]/g, 'fox')}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+          const { data: newUser, error: insertErr } = await supabase
+            .from('users')
+            .insert([{ first_name: cleanFirst, last_name: cleanLast, phone: cleanPhone, slug }])
+            .select()
+            .single();
+
+          if (insertErr) {
+            alert('Ошибка при создании елки: ' + insertErr.message);
+            setLoading(false);
+            return;
+          }
+
+          if (newUser) {
+            setTargetUser(newUser);
+            setWishes([]);
+            setView('my_tree');
+          }
+        } catch (err) {
+          alert('Непредвиденная ошибка: ' + err.message);
+        } finally {
+          setLoading(false);
         }
       };
 
@@ -503,11 +345,14 @@
 
       const handleCreateWish = async (e) => {
         e.preventDefault();
+        if (loading) return;
+        setLoading(true);
+
         const tx = `${(clickCoords.x - 75) * 3}px`;
         const ty = `${(clickCoords.y - 82) * 4}px`;
         setFoxAnim({ tx, ty });
 
-        const { data: savedWish } = await supabase
+        const { data: savedWish, error } = await supabase
           .from('wishes')
           .insert([{
             user_id: targetUser.id,
@@ -521,6 +366,13 @@
           .select()
           .single();
 
+        if (error) {
+          alert('Ошибка сохранения игрушки: ' + error.message);
+          setFoxAnim(null);
+          setLoading(false);
+          return;
+        }
+
         setTimeout(() => {
           if (savedWish) {
             setWishes(prev => [...prev, savedWish]);
@@ -528,17 +380,22 @@
           setFoxAnim(null);
           setClickCoords(null);
           setWishText('');
+          setLoading(false);
           if (window.confetti) {
-            window.confetti({ particleCount: 55, spread: 65 });
+            window.confetti({ particleCount: 60, spread: 70 });
           }
         }, 1200);
       };
 
       const handleFulfillWish = async (wishId) => {
-        await supabase
+        const { error } = await supabase
           .from('wishes')
           .update({ is_fulfilled: true, fulfilled_at: new Date().toISOString() })
           .eq('id', wishId);
+        if (error) {
+          alert('Ошибка: ' + error.message);
+          return;
+        }
         setWishes(prev => prev.map(w => (w.id === wishId ? { ...w, is_fulfilled: true } : w)));
         if (window.confetti) {
           window.confetti({ particleCount: 80, spread: 70 });
@@ -549,10 +406,14 @@
       const openAdminPanel = async () => {
         const pin = prompt('Введи пин-код администратора:');
         if (pin === ADMIN_PIN) {
-          const { data } = await supabase
+          const { data, error } = await supabase
             .from('wishes')
             .select('*, users(first_name, last_name, phone)')
             .order('created_at', { ascending: false });
+          if (error) {
+            alert('Ошибка админки: ' + error.message);
+            return;
+          }
           setAllWishesAdmin(data || []);
           setView('admin');
         }
@@ -572,12 +433,12 @@
 
       return (
         <div className="min-h-screen relative flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_#0f2942_0%,_#040b14_100%)]">
-          {[...Array(24)].map((_, i) => (
+          {[...Array(25)].map((_, i) => (
             <div
               key={i}
               className="snowflake"
               style={{
-                left: `${(i * 4.2) % 100}%`,
+                left: `${(i * 4.1) % 100}%`,
                 animationDuration: `${7 + (i % 6)}s`,
                 animationDelay: `${i * 0.35}s`,
                 fontSize: `${12 + (i % 10)}px`
@@ -676,9 +537,10 @@
                 />
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 font-bold text-lg shadow-lg"
+                  disabled={loading}
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 font-bold text-lg shadow-lg disabled:opacity-60"
                 >
-                  {t.enterBtn}
+                  {loading ? t.loadingBtn : t.enterBtn}
                 </button>
               </form>
             )}
@@ -725,7 +587,7 @@
 
                 <div
                   onClick={handleTreeClick}
-                  className={`relative w-full max-w-2xl h-[540px] sm:h-[600px] rounded-3xl overflow-hidden border-2 border-amber-400/30 shadow-2xl bg-gradient-to-b from-[#071324] via-[#0e2942] to-[#dbeafe] ${
+                  className={`relative w-full max-w-2xl h-[540px] sm:h-[600px] rounded-3xl overflow-hidden border-2 border-amber-400/30 shadow-2xl bg-gradient-to-b from-[#061121] via-[#0d2842] to-[#dbeafe] ${
                     view === 'my_tree' ? 'cursor-crosshair' : ''
                   }`}
                 >
@@ -746,7 +608,7 @@
                     <circle cx="140" cy="110" r="38" fill="#fef9c3" />
 
                     {/* Дальний зимний лес */}
-                    <polygon points="60,550 110,360 160,550" fill="#0f2942" opacity="0.7" />
+                    <polygon points="50,550 105,355 160,550" fill="#0f2942" opacity="0.7" />
                     <polygon points="640,550 695,350 750,550" fill="#0f2942" opacity="0.7" />
                     <polygon points="710,560 760,400 810,560" fill="#1e3a5f" opacity="0.6" />
 
@@ -762,6 +624,19 @@
                     <path d="M400 65 L355 118 Q400 132 445 118 Z" fill="#ffffff" opacity="0.92" />
                     <path d="M255 235 L305 235 Q280 250 255 235 Z M495 235 L545 235 Q520 250 495 235 Z" fill="#ffffff" opacity="0.88" />
                     <path d="M205 345 L265 345 Q235 362 205 345 Z M535 345 L595 345 Q565 362 535 345 Z" fill="#ffffff" opacity="0.88" />
+
+                    {/* Теплая гирлянда на елке */}
+                    <circle cx="370" cy="160" r="4" fill="#fde047" className="garland-light" />
+                    <circle cx="430" cy="180" r="4" fill="#fb923c" className="garland-light" />
+                    <circle cx="320" cy="270" r="4" fill="#fde047" className="garland-light" />
+                    <circle cx="410" cy="290" r="4" fill="#38bdf8" className="garland-light" />
+                    <circle cx="480" cy="275" r="4" fill="#fde047" className="garland-light" />
+                    <circle cx="270" cy="395" r="4" fill="#fb923c" className="garland-light" />
+                    <circle cx="390" cy="415" r="4" fill="#fde047" className="garland-light" />
+                    <circle cx="515" cy="400" r="4" fill="#38bdf8" className="garland-light" />
+                    <circle cx="220" cy="505" r="4" fill="#fde047" className="garland-light" />
+                    <circle cx="350" cy="515" r="4" fill="#fb923c" className="garland-light" />
+                    <circle cx="470" cy="510" r="4" fill="#fde047" className="garland-light" />
                   </svg>
 
                   {wishes.map((w, idx) => {
@@ -873,7 +748,8 @@
                     />
                     <button
                       type="submit"
-                      className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 font-bold text-lg shadow-lg"
+                      disabled={loading}
+                      className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 font-bold text-lg shadow-lg disabled:opacity-60"
                     >
                       🦊 {t.readyBtn}
                     </button>
